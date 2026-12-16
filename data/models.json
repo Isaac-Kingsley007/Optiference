@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-16",
+  "models": [
+    {
+      "key": "openai:gpt-6.3-astra",
+      "provider": "openai",
+      "modelId": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "catalogueTier": "flagship",
+      "status": "listed",
+      "contextTokens": 1050000,
+      "maxOutputTokens": 128000,
+      "modelUrl": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+    },
+    {
+      "key": "openai:gpt-6.2-sol",
+      "provider": "openai",
+      "modelId": "gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "catalogueTier": "mid",
+      "status": "listed",
+      "contextTokens": 1050000,
+      "maxOutputTokens": 128000,
+      "modelUrl": "https://developers.openai.com/api/docs/models/gpt-6.2-sol"
+    },
+    {
+      "key": "openai:gpt-6.1-terra",
+      "provider": "openai",
+      "modelId": "gpt-6.1-terra",
+      "name": "GPT-6.1 Terra",
+      "catalogueTier": "mid",
+      "status": "listed",
+      "contextTokens": 1050000,
+      "maxOutputTokens": 128000,
+      "modelUrl": "https://developers.openai.com/api/docs/models/gpt-6.1-terra"
+    },
+    {
+      "key": "openai:gpt-6-luna",
+      "provider": "openai",
+      "modelId": "gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "catalogueTier": "smallest",
+      "status": "listed",
+      "contextTokens": 1050000,
+      "maxOutputTokens": 128000,
+      "modelUrl": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+    },
+    {
+      "key": "anthropic:claude-fable-5-2",
+      "provider": "anthropic",
+      "modelId": "claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "catalogueTier": "flagship",
+      "status": "listed",
+      "contextTokens": 1000000,
+      "maxOutputTokens": 128000,
+      "modelUrl": "https://platform.claude.com/docs/en/about-claude/models/overview"
+    },
+    {
+      "key": "anthropic:claude-opus-5-5",
+      "provider": "anthropic",
+      "modelId": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "catalogueTier": "mid",
+      "status": "listed",
+      "contextTokens": 1000000,
+      "maxOutputTokens": 128000,
+      "modelUrl": "https://platform.claude.com/docs/en/about-claude/models/overview"
+    },
+    {
+      "key": "anthropic:claude-sonnet-5-5",
+      "provider": "anthropic",
+      "modelId": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "catalogueTier": "mid",
+      "status": "listed",
+      "contextTokens": 1000000,
+      "maxOutputTokens": 128000,
+      "modelUrl": "https://platform.claude.com/docs/en/about-claude/models/overview"
+    },
+    {
+      "key": "anthropic:claude-haiku-5-5",
+      "provider": "anthropic",
+      "modelId": "claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "catalogueTier": "smallest",
+      "status": "listed",
+      "contextTokens": 1000000,
+      "maxOutputTokens": 128000,
+      "modelUrl": "https://platform.claude.com/docs/en/about-claude/models/overview"
+    },
+    {
+      "key": "google:gemini-4-carbon",
+      "provider": "google",
+      "modelId": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "catalogueTier": "flagship",
+      "status": "listed",
+      "contextTokens": 1048576,
+      "maxOutputTokens": 65536,
+      "modelUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
+      "longDecodeMaxTokens": 1048576
+    },
+    {
+      "key": "google:gemini-4-neon",
+      "provider": "google",
+      "modelId": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "catalogueTier": "mid",
+      "status": "listed",
+      "contextTokens": 1048576,
+      "maxOutputTokens": 65536,
+      "modelUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-4-neon",
+      "longDecodeMaxTokens": 1048576
+    },
+    {
+      "key": "google:gemini-4-hydrogen",
+      "provider": "google",
+      "modelId": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "catalogueTier": "smallest",
+      "status": "listed",
+      "contextTokens": 1048576,
+      "maxOutputTokens": 65536,
+      "modelUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
+      "longDecodeMaxTokens": 1048576
+    },
+    {
+      "key": "google:gemini-3.5-flash-lite",
+      "provider": "google",
+      "modelId": "gemini-3.5-flash-lite",
+      "name": "Gemini 3.5 Flash-Lite",
+      "catalogueTier": "smallest",
+      "status": "listed",
+      "contextTokens": 1048576,
+      "maxOutputTokens": 65536,
+      "modelUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite"
+    },
+    {
+      "key": "google:gemini-3.1-flash-lite",
+      "provider": "google",
+      "modelId": "gemini-3.1-flash-lite",
+      "name": "Gemini 3.1 Flash-Lite",
+      "catalogueTier": "smallest",
+      "status": "listed",
+      "contextTokens": 1048576,
+      "maxOutputTokens": 65536,
+      "modelUrl": "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite"
+    },
+    {
+      "key": "mistral:mistral-large",
+      "provider": "mistral",
+      "modelId": "mistral-large",
+      "name": "Mistral Large 4",
+      "catalogueTier": "flagship",
+      "status": "listed",
+      "contextTokens": 1000000,
+      "maxOutputTokens": null,
+      "modelUrl": "https://docs.mistral.ai/models/mistral-large-4-0"
+    },
+    {
+      "key": "mistral:mistral-small-2603",
+      "provider": "mistral",
+      "modelId": "mistral-small-2603",
+      "name": "Mistral Small 4",
+      "catalogueTier": "mid",
+      "status": "listed",
+      "contextTokens": 256000,
+      "maxOutputTokens": null,
+      "modelUrl": "https://docs.mistral.ai/models/mistral-small-4-0-26-03"
+    },
+    {
+      "key": "mistral:ministral-3b-2512",
+      "provider": "mistral",
+      "modelId": "ministral-3b-2512",
+      "name": "Ministral 3 3B",
+      "catalogueTier": "smallest",
+      "status": "listed",
+      "contextTokens": 256000,
+      "maxOutputTokens": null,
+      "modelUrl": "https://docs.mistral.ai/models/ministral-3-3b-25-12"
+    },
+    {
+      "key": "deepseek:deepseek-v4-pro",
+      "provider": "deepseek",
+      "modelId": "deepseek-v4-pro",
+      "name": "DeepSeek V4 Pro 0813",
+      "catalogueTier": "flagship",
+      "status": "listed",
+      "contextTokens": 1000000,
+      "maxOutputTokens": 384000,
+      "modelUrl": "https://api-docs.deepseek.com/quick_start/pricing/"
+    },
+    {
+      "key": "deepseek:deepseek-flash",
+      "provider": "deepseek",
+      "modelId": "deepseek-flash",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "catalogueTier": "smallest",
+      "status": "listed",
+      "contextTokens": 1000000,
+      "maxOutputTokens": 384000,
+      "modelUrl": "https://api-docs.deepseek.com/quick_start/pricing/"
+    },
+    {
+      "key": "groq:openai/gpt-oss-120b",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-120b",
+      "name": "GPT-OSS 120B",
+      "catalogueTier": "flagship",
+      "status": "listed",
+      "contextTokens": 131072,
+      "maxOutputTokens": 65536,
+      "modelUrl": "https://console.groq.com/docs/models",
+      "openWeight": true
+    },
+    {
+      "key": "groq:qwen/qwen3.8-27b",
+      "provider": "groq",
+      "modelId": "qwen/qwen3.8-27b",
+      "name": "Qwen3.8 27B",
+      "catalogueTier": "mid",
+      "status": "preview",
+      "contextTokens": 131072,
+      "maxOutputTokens": 16384,
+      "modelUrl": "https://console.groq.com/docs/models",
+      "openWeight": true
+    },
+    {
+      "key": "groq:openai/gpt-oss-20b",
+      "provider": "groq",
+      "modelId": "openai/gpt-oss-20b",
+      "name": "GPT-OSS 20B",
+      "catalogueTier": "smallest",
+      "status": "listed",
+      "contextTokens": 131072,
+      "maxOutputTokens": 65536,
+      "modelUrl": "https://console.groq.com/docs/models",
+      "openWeight": true
+    }
+  ]
+}

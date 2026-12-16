@@ -1,0 +1,1040 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-16",
+  "taskLabels": {
+    "chat": "Chat",
+    "classificationExtraction": "Classification / extraction",
+    "summarisation": "Summarisation",
+    "codeGeneration": "Code generation",
+    "ragQA": "RAG / Q&A",
+    "agenticMultiStep": "Agentic / multi-step"
+  },
+  "tiers": {
+    "1": "basic",
+    "2": "standard",
+    "3": "frontier"
+  },
+  "minimumTier": {
+    "must stay frontier": 3,
+    "good enough is fine": 2,
+    "cheapest that works": 1
+  },
+  "policy": "Use parent model sources for all six tasks. Null excludes. Require workload validation for proxies and preview endpoints before automatic selection. Never relax the requested floor.",
+  "models": [
+    {
+      "key": "openai:gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "preview": false,
+      "evidence": "Terminal-Bench 4.1 67.3%, Vals Code Migration 89.6%, Vals Index v2.3 71.7%.",
+      "sources": [
+        "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+        "https://openai.com/index/introducing-gpt-6-3-astra/"
+      ],
+      "tasks": {
+        "chat": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Project instructions support complex dialogue",
+          "requiresValidation": true
+        },
+        "classificationExtraction": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Structured responses for nested fields",
+          "requiresValidation": false
+        },
+        "summarisation": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Professional drafting suggests multi-source synthesis",
+          "requiresValidation": true
+        },
+        "codeGeneration": {
+          "tier": 3,
+          "basis": "benchmark",
+          "reason": "Strong terminal and migration results",
+          "requiresValidation": false
+        },
+        "ragQA": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Research skills suggest evidence synthesis",
+          "requiresValidation": true
+        },
+        "agenticMultiStep": {
+          "tier": 3,
+          "basis": "benchmark",
+          "reason": "Iterative correction and two complex coding evaluations",
+          "requiresValidation": false
+        }
+      }
+    },
+    {
+      "key": "openai:gpt-6.2-sol",
+      "name": "GPT-6.2 Sol",
+      "preview": false,
+      "evidence": "DeepMind comparison for Sol reports Terminal-Bench 4.1 61.5%, GraphWalks BFS F1 80.1% and AutomationBench 41.3%.",
+      "sources": [
+        "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+        "https://deepmind.google/models/gemini/"
+      ],
+      "tasks": {
+        "chat": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "General assistance with tools",
+          "requiresValidation": true
+        },
+        "classificationExtraction": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Schema support suits routine records",
+          "requiresValidation": false
+        },
+        "summarisation": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Graph traversal suggests tracking distributed facts",
+          "requiresValidation": true
+        },
+        "codeGeneration": {
+          "tier": 3,
+          "basis": "benchmark",
+          "reason": "Strong adjusted terminal result",
+          "requiresValidation": false
+        },
+        "ragQA": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Long-context traversal supports cross-reference lookup",
+          "requiresValidation": true
+        },
+        "agenticMultiStep": {
+          "tier": 3,
+          "basis": "benchmark",
+          "reason": "Comparable workflow score to Opus in this table and strong terminal completion",
+          "requiresValidation": false
+        }
+      }
+    },
+    {
+      "key": "openai:gpt-6.1-terra",
+      "name": "GPT-6.1 Terra",
+      "preview": false,
+      "evidence": "Terminal-Bench 4.0 50.3% at maximum effort. OpenAI reports improved OSWorld 2.1 performance.",
+      "sources": [
+        "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+        "https://openai.com/index/introducing-gpt-6-1-terra/"
+      ],
+      "tasks": {
+        "chat": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Drafting and revision support conversational editing",
+          "requiresValidation": false
+        },
+        "classificationExtraction": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Catalogue matching and schema support",
+          "requiresValidation": false
+        },
+        "summarisation": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Natural rewriting supports routine condensation",
+          "requiresValidation": false
+        },
+        "codeGeneration": {
+          "tier": 2,
+          "basis": "benchmark",
+          "reason": "Useful for bounded command-line fixes",
+          "requiresValidation": false
+        },
+        "ragQA": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Technical drawing interpretation suggests bounded QA",
+          "requiresValidation": true
+        },
+        "agenticMultiStep": {
+          "tier": 2,
+          "basis": "benchmark",
+          "reason": "Desktop workflows supported with supervision",
+          "requiresValidation": false
+        }
+      }
+    },
+    {
+      "key": "openai:gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "preview": false,
+      "evidence": "OpenAI describes focused high-volume tasks and documents structured output and Responses API tools. No direct task score used.",
+      "sources": [
+        "https://developers.openai.com/api/docs/models/gpt-6-luna"
+      ],
+      "tasks": {
+        "chat": {
+          "tier": 1,
+          "basis": "proxy",
+          "reason": "Constrain intent and conversation length",
+          "requiresValidation": true
+        },
+        "classificationExtraction": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Fixed schema and focused throughput fit routine labels",
+          "requiresValidation": false
+        },
+        "summarisation": {
+          "tier": 1,
+          "basis": "proxy",
+          "reason": "Short single-topic rewrites only",
+          "requiresValidation": true
+        },
+        "codeGeneration": {
+          "tier": null,
+          "basis": "insufficient",
+          "reason": "No matched coding evaluation identified",
+          "requiresValidation": true
+        },
+        "ragQA": {
+          "tier": null,
+          "basis": "insufficient",
+          "reason": "Insufficient evidence for grounded QA",
+          "requiresValidation": true
+        },
+        "agenticMultiStep": {
+          "tier": 1,
+          "basis": "provider guidance",
+          "reason": "Limit to one supervised tool step",
+          "requiresValidation": false
+        }
+      }
+    },
+    {
+      "key": "anthropic:claude-fable-5-2",
+      "name": "Claude Fable 5.2",
+      "preview": false,
+      "evidence": "FrontierSWE v2 69.9%, WANDR relaxed 82.1%, AutomationBench 51.4% and partial offline OSWorld 2.1 89.3%.",
+      "sources": [
+        "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+        "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+        "https://platform.claude.com/docs/en/about-claude/models/overview"
+      ],
+      "tasks": {
+        "chat": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Complex instruction handling supports follow-ups",
+          "requiresValidation": true
+        },
+        "classificationExtraction": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Constrained JSON for routine fields",
+          "requiresValidation": false
+        },
+        "summarisation": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Search and business work suggest synthesis",
+          "requiresValidation": true
+        },
+        "codeGeneration": {
+          "tier": 3,
+          "basis": "benchmark",
+          "reason": "Leading repository resolution in its comparison",
+          "requiresValidation": false
+        },
+        "ragQA": {
+          "tier": 3,
+          "basis": "proxy",
+          "reason": "Strong search plus scientific reasoning, validate citations",
+          "requiresValidation": true
+        },
+        "agenticMultiStep": {
+          "tier": 3,
+          "basis": "benchmark",
+          "reason": "Strong workflow and desktop performance",
+          "requiresValidation": false
+        }
+      }
+    },
+    {
+      "key": "anthropic:claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "preview": false,
+      "evidence": "Terminal-Bench 4.0 66.4%, with WANDR relaxed 72.3% and AutomationBench 42.5% in the Fable comparison.",
+      "sources": [
+        "https://www.anthropic.com/claude-opus-5-5",
+        "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+        "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+      ],
+      "tasks": {
+        "chat": {
+          "tier": 3,
+          "basis": "provider guidance",
+          "reason": "Provider highlights clearer interaction and complex judgement",
+          "requiresValidation": false
+        },
+        "classificationExtraction": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Constrained fields with validation",
+          "requiresValidation": false
+        },
+        "summarisation": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Clear professional writing supports routine digests",
+          "requiresValidation": false
+        },
+        "codeGeneration": {
+          "tier": 3,
+          "basis": "benchmark",
+          "reason": "High terminal completion at release",
+          "requiresValidation": false
+        },
+        "ragQA": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Search is a proxy for retrieval",
+          "requiresValidation": true
+        },
+        "agenticMultiStep": {
+          "tier": 3,
+          "basis": "benchmark",
+          "reason": "Substantial business and coding workflow evidence",
+          "requiresValidation": false
+        }
+      }
+    },
+    {
+      "key": "anthropic:claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "preview": false,
+      "evidence": "Terminal-Bench 4.0 70.6%. DeepMind Hydrogen comparison reports OSWorld 2.1 offline subset 83.9%.",
+      "sources": [
+        "https://www.anthropic.com/claude-sonnet-5-5",
+        "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+        "https://deepmind.google/models/gemini/"
+      ],
+      "tasks": {
+        "chat": {
+          "tier": 3,
+          "basis": "provider guidance",
+          "reason": "Strong collaborative writing and iterative dialogue",
+          "requiresValidation": false
+        },
+        "classificationExtraction": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Schema-constrained records",
+          "requiresValidation": false
+        },
+        "summarisation": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Clear writing supports concise digests",
+          "requiresValidation": true
+        },
+        "codeGeneration": {
+          "tier": 3,
+          "basis": "benchmark",
+          "reason": "Strong terminal completion",
+          "requiresValidation": false
+        },
+        "ragQA": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Use supplied excerpts for bounded answers",
+          "requiresValidation": true
+        },
+        "agenticMultiStep": {
+          "tier": 3,
+          "basis": "benchmark",
+          "reason": "Strong desktop and coding task evidence",
+          "requiresValidation": false
+        }
+      }
+    },
+    {
+      "key": "anthropic:claude-haiku-5-5",
+      "name": "Claude Haiku 5.5",
+      "preview": false,
+      "evidence": "Terminal-Bench 4.0 39.2%, FrontierCode 1.1 main 46.4%. Anthropic explicitly describes support, classification and summaries.",
+      "sources": [
+        "https://www.anthropic.com/claude-haiku-5-5",
+        "https://platform.claude.com/docs/en/about-claude/models/overview"
+      ],
+      "tasks": {
+        "chat": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Live customer support",
+          "requiresValidation": false
+        },
+        "classificationExtraction": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Recurring classification and routing",
+          "requiresValidation": false
+        },
+        "summarisation": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Routine summaries and compaction",
+          "requiresValidation": false
+        },
+        "codeGeneration": {
+          "tier": 2,
+          "basis": "benchmark",
+          "reason": "Bounded subagent changes with tests",
+          "requiresValidation": false
+        },
+        "ragQA": {
+          "tier": 1,
+          "basis": "proxy",
+          "reason": "Keep lookup narrow and verify quotes",
+          "requiresValidation": true
+        },
+        "agenticMultiStep": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Use as a supervised browser or coding worker",
+          "requiresValidation": false
+        }
+      }
+    },
+    {
+      "key": "google:gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "preview": false,
+      "evidence": "Terminal-Bench 4.0 AA 65.2%, AutomationBench 53.9%, GraphWalks BFS F1 96.2% at 256k–1M.",
+      "sources": [
+        "https://ai.google.dev/gemini-api/docs/models/gemini-4-carbon",
+        "https://deepmind.google/models/model-cards/gemini-4-carbon/"
+      ],
+      "tasks": {
+        "chat": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Complex reasoning supports technical dialogue",
+          "requiresValidation": true
+        },
+        "classificationExtraction": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Structured output for ordinary schemas",
+          "requiresValidation": false
+        },
+        "summarisation": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Cross-reference tracking suggests long synthesis",
+          "requiresValidation": true
+        },
+        "codeGeneration": {
+          "tier": 3,
+          "basis": "benchmark",
+          "reason": "Strong terminal result",
+          "requiresValidation": false
+        },
+        "ragQA": {
+          "tier": 3,
+          "basis": "proxy",
+          "reason": "Strong graph recall across distant context, check grounding",
+          "requiresValidation": true
+        },
+        "agenticMultiStep": {
+          "tier": 3,
+          "basis": "benchmark",
+          "reason": "Strong automation and terminal evidence",
+          "requiresValidation": false
+        }
+      }
+    },
+    {
+      "key": "google:gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "preview": false,
+      "evidence": "Adjusted Terminal-Bench 4.1 65.2%, AutomationBench 56.3%, GraphWalks BFS F1 95.2% at 256k–1M.",
+      "sources": [
+        "https://ai.google.dev/gemini-api/docs/models/gemini-4-neon",
+        "https://deepmind.google/models/gemini/"
+      ],
+      "tasks": {
+        "chat": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Knowledge work supports contextual dialogue",
+          "requiresValidation": true
+        },
+        "classificationExtraction": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Structured extraction with field checks",
+          "requiresValidation": false
+        },
+        "summarisation": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Strong long-context linkage supports synthesis",
+          "requiresValidation": true
+        },
+        "codeGeneration": {
+          "tier": 3,
+          "basis": "benchmark",
+          "reason": "High terminal score",
+          "requiresValidation": false
+        },
+        "ragQA": {
+          "tier": 3,
+          "basis": "proxy",
+          "reason": "Long-range linking supports difficult document QA",
+          "requiresValidation": true
+        },
+        "agenticMultiStep": {
+          "tier": 3,
+          "basis": "benchmark",
+          "reason": "Strong cross-tool workflow evidence",
+          "requiresValidation": false
+        }
+      }
+    },
+    {
+      "key": "google:gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "preview": false,
+      "evidence": "Adjusted Terminal-Bench 4.1 57.0%, OSWorld 2.1 offline subset 77.6%, Agents’ Last Exam v1.1 71.6%.",
+      "sources": [
+        "https://ai.google.dev/gemini-api/docs/models/gemini-4-hydrogen",
+        "https://deepmind.google/models/gemini/"
+      ],
+      "tasks": {
+        "chat": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Everyday reasoning for user questions",
+          "requiresValidation": true
+        },
+        "classificationExtraction": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Routine structured output",
+          "requiresValidation": false
+        },
+        "summarisation": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Workflow tracking suggests routine summaries",
+          "requiresValidation": true
+        },
+        "codeGeneration": {
+          "tier": 2,
+          "basis": "benchmark",
+          "reason": "Everyday coding with review",
+          "requiresValidation": false
+        },
+        "ragQA": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Bounded context QA needs source checks",
+          "requiresValidation": true
+        },
+        "agenticMultiStep": {
+          "tier": 3,
+          "basis": "benchmark",
+          "reason": "Strong performance on both desktop and knowledge workflows",
+          "requiresValidation": false
+        }
+      }
+    },
+    {
+      "key": "google:gemini-3.5-flash-lite",
+      "name": "Gemini 3.5 Flash-Lite",
+      "preview": false,
+      "evidence": "SWE-Bench Pro public 54.2%, OSWorld Verified 74.0%, GDM-MRCR v2 at 128k 72.2%.",
+      "sources": [
+        "https://ai.google.dev/gemini-api/docs/models/gemini-3.5-flash-lite",
+        "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/"
+      ],
+      "tasks": {
+        "chat": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Routine high-volume interaction",
+          "requiresValidation": true
+        },
+        "classificationExtraction": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Explicit simple extraction use case",
+          "requiresValidation": false
+        },
+        "summarisation": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Long-range recall helps preserve detail",
+          "requiresValidation": true
+        },
+        "codeGeneration": {
+          "tier": 2,
+          "basis": "benchmark",
+          "reason": "Repository tasks with review",
+          "requiresValidation": false
+        },
+        "ragQA": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Multi-needle recall supports document lookup",
+          "requiresValidation": true
+        },
+        "agenticMultiStep": {
+          "tier": 2,
+          "basis": "benchmark",
+          "reason": "Desktop tasks with checkpoints",
+          "requiresValidation": false
+        }
+      }
+    },
+    {
+      "key": "google:gemini-3.1-flash-lite",
+      "name": "Gemini 3.1 Flash-Lite",
+      "preview": false,
+      "evidence": "LiveCodeBench 72.0% in the 3.1 card. The 3.5 comparison reports 60.1% GDM-MRCR and 54.3% OSWorld Verified for 3.1.",
+      "sources": [
+        "https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-lite",
+        "https://deepmind.google/models/model-cards/gemini-3-1-flash-lite/",
+        "https://deepmind.google/models/model-cards/gemini-3-5-flash-lite/"
+      ],
+      "tasks": {
+        "chat": {
+          "tier": 1,
+          "basis": "proxy",
+          "reason": "Short transactional turns",
+          "requiresValidation": true
+        },
+        "classificationExtraction": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Provider targets simple extraction",
+          "requiresValidation": false
+        },
+        "summarisation": {
+          "tier": 1,
+          "basis": "proxy",
+          "reason": "Single-document condensation",
+          "requiresValidation": true
+        },
+        "codeGeneration": {
+          "tier": 2,
+          "basis": "benchmark",
+          "reason": "Bounded generation with tests",
+          "requiresValidation": false
+        },
+        "ragQA": {
+          "tier": 1,
+          "basis": "proxy",
+          "reason": "Lower recall than 3.5 warrants short contexts",
+          "requiresValidation": true
+        },
+        "agenticMultiStep": {
+          "tier": 1,
+          "basis": "benchmark",
+          "reason": "Restrict autonomy given weaker desktop completion",
+          "requiresValidation": false
+        }
+      }
+    },
+    {
+      "key": "mistral:mistral-large",
+      "name": "Mistral Large 4",
+      "preview": false,
+      "evidence": "DeepSWE v1.1 61.7% and SWE-Atlas-QnA 59.4%. Mistral describes AutomationBench workflows.",
+      "sources": [
+        "https://docs.mistral.ai/models/mistral-large-4-0",
+        "https://mistral.ai/news/mistral-large-4/"
+      ],
+      "tasks": {
+        "chat": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Hybrid instruction handling",
+          "requiresValidation": true
+        },
+        "classificationExtraction": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Structured outputs for typed records",
+          "requiresValidation": false
+        },
+        "summarisation": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Document editing for professional briefs",
+          "requiresValidation": false
+        },
+        "codeGeneration": {
+          "tier": 3,
+          "basis": "benchmark",
+          "reason": "Strong repository problem solving",
+          "requiresValidation": false
+        },
+        "ragQA": {
+          "tier": 2,
+          "basis": "benchmark",
+          "reason": "Repository QA evidence is domain-specific",
+          "requiresValidation": false
+        },
+        "agenticMultiStep": {
+          "tier": 3,
+          "basis": "provider guidance",
+          "reason": "Multi-tool deliverables and repository work",
+          "requiresValidation": false
+        }
+      }
+    },
+    {
+      "key": "mistral:mistral-small-2603",
+      "name": "Mistral Small 4",
+      "preview": false,
+      "evidence": "Mistral describes hybrid chat, coding and agent use. Its release compares reasoning performance with GPT-OSS 120B.",
+      "sources": [
+        "https://docs.mistral.ai/models/mistral-small-4-0-26-03",
+        "https://mistral.ai/news/mistral-small-4/"
+      ],
+      "tasks": {
+        "chat": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Explicit general chat use",
+          "requiresValidation": false
+        },
+        "classificationExtraction": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Schema support for routine fields",
+          "requiresValidation": false
+        },
+        "summarisation": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Instruction following supports summaries",
+          "requiresValidation": true
+        },
+        "codeGeneration": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Coding specialisation with selectable reasoning",
+          "requiresValidation": false
+        },
+        "ragQA": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Document Q&A support",
+          "requiresValidation": false
+        },
+        "agenticMultiStep": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Bounded reasoning and tool use",
+          "requiresValidation": false
+        }
+      }
+    },
+    {
+      "key": "mistral:ministral-3b-2512",
+      "name": "Ministral 3 3B",
+      "preview": false,
+      "evidence": "Instruct comparison reports WildBench 56.8 and Arena Hard 0.305. Separate reasoning weights are excluded.",
+      "sources": [
+        "https://docs.mistral.ai/models/ministral-3-3b-25-12",
+        "https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512"
+      ],
+      "tasks": {
+        "chat": {
+          "tier": 1,
+          "basis": "benchmark",
+          "reason": "Simple exchanges with narrow scope",
+          "requiresValidation": false
+        },
+        "classificationExtraction": {
+          "tier": 1,
+          "basis": "provider guidance",
+          "reason": "Simple schemas with validation",
+          "requiresValidation": false
+        },
+        "summarisation": {
+          "tier": 1,
+          "basis": "proxy",
+          "reason": "Single short passages",
+          "requiresValidation": true
+        },
+        "codeGeneration": {
+          "tier": null,
+          "basis": "insufficient",
+          "reason": "No matched coding result used for this variant",
+          "requiresValidation": true
+        },
+        "ragQA": {
+          "tier": 1,
+          "basis": "provider guidance",
+          "reason": "Direct document lookups",
+          "requiresValidation": false
+        },
+        "agenticMultiStep": {
+          "tier": 1,
+          "basis": "provider guidance",
+          "reason": "One fixed function call with review",
+          "requiresValidation": false
+        }
+      }
+    },
+    {
+      "key": "deepseek:deepseek-v4-pro",
+      "name": "DeepSeek V4 Pro 0813",
+      "preview": false,
+      "evidence": "Pro 0813 reports DeepSWE 62.7, Toolathlon-Verified 74.1 and HLE 42.7 without tools.",
+      "sources": [
+        "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro-0813",
+        "https://api-docs.deepseek.com/quick_start/pricing/"
+      ],
+      "tasks": {
+        "chat": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Reasoning supports technical assistance",
+          "requiresValidation": true
+        },
+        "classificationExtraction": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "JSON output requires validation",
+          "requiresValidation": false
+        },
+        "summarisation": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Reasoning supports structured digests",
+          "requiresValidation": true
+        },
+        "codeGeneration": {
+          "tier": 2,
+          "basis": "benchmark",
+          "reason": "Repository evidence, older harness",
+          "requiresValidation": false
+        },
+        "ragQA": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Knowledge questions support bounded QA",
+          "requiresValidation": true
+        },
+        "agenticMultiStep": {
+          "tier": 2,
+          "basis": "benchmark",
+          "reason": "Verified tools support supervised orchestration",
+          "requiresValidation": false
+        }
+      }
+    },
+    {
+      "key": "deepseek:deepseek-flash",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "preview": false,
+      "evidence": "Flash 1214 reports Terminal Bench 4.1 61.1, SWE-sweep 13.1 and OSWorld V2.1 83.3 with provider caveats.",
+      "sources": [
+        "https://api-docs.deepseek.com/updates/",
+        "https://api-docs.deepseek.com/news/news261214/",
+        "https://api-docs.deepseek.com/quick_start/pricing/"
+      ],
+      "tasks": {
+        "chat": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Interactive problem solving",
+          "requiresValidation": true
+        },
+        "classificationExtraction": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "JSON plus field checks",
+          "requiresValidation": false
+        },
+        "summarisation": {
+          "tier": 1,
+          "basis": "proxy",
+          "reason": "Limit to short task recaps",
+          "requiresValidation": true
+        },
+        "codeGeneration": {
+          "tier": 2,
+          "basis": "benchmark",
+          "reason": "Mixed terminal and repository signals",
+          "requiresValidation": false
+        },
+        "ragQA": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Search-assisted research requires evidence checks",
+          "requiresValidation": true
+        },
+        "agenticMultiStep": {
+          "tier": 3,
+          "basis": "benchmark",
+          "reason": "Strong long-horizon desktop and terminal results",
+          "requiresValidation": false
+        }
+      }
+    },
+    {
+      "key": "groq:openai/gpt-oss-120b",
+      "name": "GPT-OSS 120B",
+      "preview": false,
+      "evidence": "OpenAI reports 120B competitive with o4-mini on Codeforces, knowledge and tool tasks. Groq lists structured support.",
+      "sources": [
+        "https://openai.com/index/introducing-gpt-oss/",
+        "https://console.groq.com/docs/structured-outputs",
+        "https://console.groq.com/docs/models"
+      ],
+      "tasks": {
+        "chat": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Instruction-following assistant",
+          "requiresValidation": true
+        },
+        "classificationExtraction": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Validate constrained fields",
+          "requiresValidation": false
+        },
+        "summarisation": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Reasoning supports routine summaries",
+          "requiresValidation": true
+        },
+        "codeGeneration": {
+          "tier": 2,
+          "basis": "benchmark",
+          "reason": "Competition coding supports testable routines",
+          "requiresValidation": false
+        },
+        "ragQA": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "General knowledge only approximates grounded QA",
+          "requiresValidation": true
+        },
+        "agenticMultiStep": {
+          "tier": 2,
+          "basis": "benchmark",
+          "reason": "Tau-Bench evidence for tool workflows",
+          "requiresValidation": false
+        }
+      }
+    },
+    {
+      "key": "groq:qwen/qwen3.8-27b",
+      "name": "Qwen3.8 27B",
+      "preview": true,
+      "evidence": "Qwen reports IFBench 79.5, SWE-bench Pro 61.7 and CoWorkBench 70.7. Groq endpoint is preview.",
+      "sources": [
+        "https://huggingface.co/Qwen/Qwen3.8-27B",
+        "https://console.groq.com/docs/structured-outputs",
+        "https://console.groq.com/docs/models"
+      ],
+      "tasks": {
+        "chat": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Instruction following supports chat",
+          "requiresValidation": true
+        },
+        "classificationExtraction": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Schema support with downstream checks",
+          "requiresValidation": true
+        },
+        "summarisation": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Office workflows suggest routine synthesis",
+          "requiresValidation": true
+        },
+        "codeGeneration": {
+          "tier": 2,
+          "basis": "benchmark",
+          "reason": "Strong repo score with endpoint caveat",
+          "requiresValidation": true
+        },
+        "ragQA": {
+          "tier": 2,
+          "basis": "proxy",
+          "reason": "Scientific QA is indirect evidence",
+          "requiresValidation": true
+        },
+        "agenticMultiStep": {
+          "tier": 2,
+          "basis": "benchmark",
+          "reason": "Office workflows with supervised retries",
+          "requiresValidation": true
+        }
+      }
+    },
+    {
+      "key": "groq:openai/gpt-oss-20b",
+      "name": "GPT-OSS 20B",
+      "preview": false,
+      "evidence": "OpenAI evaluates the 20B model separately on coding and Tau-Bench. The 120B results are not transferred.",
+      "sources": [
+        "https://openai.com/index/introducing-gpt-oss/",
+        "https://console.groq.com/docs/structured-outputs",
+        "https://console.groq.com/docs/models"
+      ],
+      "tasks": {
+        "chat": {
+          "tier": 1,
+          "basis": "proxy",
+          "reason": "Short assistant responses",
+          "requiresValidation": true
+        },
+        "classificationExtraction": {
+          "tier": 2,
+          "basis": "provider guidance",
+          "reason": "Constrained routine schemas",
+          "requiresValidation": false
+        },
+        "summarisation": {
+          "tier": 1,
+          "basis": "proxy",
+          "reason": "Short single-source summaries",
+          "requiresValidation": true
+        },
+        "codeGeneration": {
+          "tier": 1,
+          "basis": "benchmark",
+          "reason": "Narrow functions with tests",
+          "requiresValidation": false
+        },
+        "ragQA": {
+          "tier": 1,
+          "basis": "proxy",
+          "reason": "Simple lookup with evidence checks",
+          "requiresValidation": true
+        },
+        "agenticMultiStep": {
+          "tier": 1,
+          "basis": "benchmark",
+          "reason": "Few-shot tool calls with explicit review",
+          "requiresValidation": false
+        }
+      }
+    }
+  ]
+}
