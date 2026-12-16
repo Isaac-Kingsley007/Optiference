@@ -5,6 +5,7 @@ import { optimiseWorkloads } from "@/lib/engine"
 import { productionCatalogue } from "@/lib/engine/production-catalogue"
 import { providers, qualityLevels, tasks, type Workload } from "@/lib/engine/schemas"
 import { draftsSchema, makeDraft, maxLines, models, validateDraft, type Draft, type Field } from "@/lib/workloads"
+import { AiIntake } from "./ai-intake"
 
 const storageKey = "optiference-draft-v1"
 const providerLabels = { openai: "OpenAI", anthropic: "Anthropic", google: "Google Gemini", mistral: "Mistral", deepseek: "DeepSeek", groq: "Groq" }
@@ -17,11 +18,18 @@ const numericControls = [
   ["delayTolerantPercent", "Delay-tolerant requests (%)", "Share of calls that can wait up to 24 hours"],
 ] as const
 
+function hasEdits(draft: Draft) {
+  return Object.keys(draft.status).length > 0 || Object.entries(draft.values).some(([key, value]) =>
+    key === "repeatedPrefixPercent" || key === "delayTolerantPercent" ? value !== "0" : value !== "")
+}
+
 export function WorkloadEditor() {
   const [drafts, setDrafts] = useState<Draft[]>([])
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [report, setReport] = useState<ReturnType<typeof optimiseWorkloads> | null>(null)
   const [storageError, setStorageError] = useState(false)
+  const [reviewed, setReviewed] = useState(false)
+  const requiresReview = drafts.some(draft => Object.keys(draft.status).length > 0)
 
   useEffect(() => {
     let initial: Draft[] = []
@@ -37,6 +45,7 @@ export function WorkloadEditor() {
     setDrafts(next)
     setErrors({})
     setReport(null)
+    setReviewed(false)
     try { localStorage.setItem(storageKey, JSON.stringify(next)) }
     catch { setStorageError(true) }
   }
@@ -54,6 +63,7 @@ export function WorkloadEditor() {
 
   function calculate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (requiresReview && !reviewed) return
     const issues: Record<string, string> = {}
     const workloads: Workload[] = []
     for (const draft of drafts) {
@@ -67,7 +77,7 @@ export function WorkloadEditor() {
 
   function sample() {
     const common = { provider: "anthropic", modelId: "claude-sonnet-5-5", quality: "good enough is fine", repeatedPrefixPercent: "30" }
-    update([...drafts.filter(draft => draft.values.provider || draft.values.monthlyRequests || Object.keys(draft.status).length),
+    update([...drafts.filter(hasEdits),
       makeDraft({ ...common, monthlyRequests: "40000", averageInputTokens: "2000", averageOutputTokens: "300", task: "chat" }),
       makeDraft({ ...common, monthlyRequests: "200000", averageInputTokens: "700", averageOutputTokens: "30", task: "classificationExtraction", delayTolerantPercent: "100" })].slice(0, maxLines))
   }
@@ -77,6 +87,8 @@ export function WorkloadEditor() {
       <button type="button" onClick={sample} disabled={drafts.length > maxLines - 2}>Try an example</button>
     </div>
     {storageError && <p role="status">Draft storage is unavailable in this browser.</p>}
+    {drafts.length > 0 && <AiIntake remaining={maxLines - drafts.filter(hasEdits).length}
+      onAppend={lines => update([...drafts.filter(hasEdits), ...lines])} />}
     <form onSubmit={calculate} noValidate>
       {drafts.map((draft, index) => {
         function control(field: Field, label: string, options?: readonly (readonly [string, string])[], hint?: string) {
@@ -104,10 +116,14 @@ export function WorkloadEditor() {
           <button type="button" disabled={drafts.length < 2} onClick={() => update(drafts.filter(line => line.lineId !== draft.lineId))}>Remove workload {index + 1}</button>
         </fieldset>
       })}
+      {requiresReview && <label className="mb-4 flex items-center gap-2">
+        <input type="checkbox" checked={reviewed} onChange={event => setReviewed(event.target.checked)} />
+        I reviewed the provided, inferred and missing fields.
+      </label>}
       <div className="toolbar actions">
         <button type="button" disabled={!drafts.length || drafts.length >= maxLines} onClick={() => update([...drafts, makeDraft()])}>Add workload</button>
         <button type="button" disabled={!drafts.length} onClick={() => update([makeDraft()])}>Reset draft</button>
-        <button className="primary" disabled={!drafts.length}>Calculate costs</button>
+        <button className="primary" disabled={!drafts.length || (requiresReview && !reviewed)}>Calculate costs</button>
       </div>
       {Object.keys(errors).length > 0 && <p role="alert">Review the highlighted fields before calculating.</p>}
     </form>

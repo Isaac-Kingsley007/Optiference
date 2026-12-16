@@ -34,5 +34,9 @@ The cases in [lib/engine/catalogue.test.ts](lib/engine/catalogue.test.ts) also r
 | Rejects invalid catalogue IDs, missing joins, invalid rates and conflicting price bands | Duplicate keys, missing price and quality, inconsistent identity, negative rates and malformed thresholds. |
 | Loads all production datasets, keeps known gaps and resolves an actual researched pricing threshold | 21 joined endpoints, explicit DeepSeek tier gap and GPT-6 Luna's short/long context boundary. |
 
-For static and build checks run `pnpm lint`, `pnpm typecheck` and `pnpm build`. AI intake validation, delivery, persistence and deployed browser tests belong to later phases.
+For static and build checks run `pnpm lint`, `pnpm typecheck` and `pnpm build`.
+
+The cases in [lib/intake.test.ts](lib/intake.test.ts) verify two-line draft JSON restoration, duplicate IDs and invalid shares, inferred and missing fields, invalid extracted IDs and field shapes, equivalence of manual and AI calculations, malformed Gemini JSON, timeout without retry, withholding an unmentioned model, and confirmed or uncertain billing metadata.
+
+The same file also contains an opt-in concurrent Postgres test. Apply the intake migration to an isolated Neon test database, set INTAKE_TEST_DATABASE_URL for the test process, and run `pnpm exec vitest run lib/intake.test.ts`. It verifies the four-request IP limit and two simultaneous $2.20 reservations under the $5 ceiling. It releases its own reservations afterward. The default CI suite skips this test and uses no real keys.
 

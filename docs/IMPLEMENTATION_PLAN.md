@@ -35,11 +35,11 @@ Inspect actual progress before starting. The dates are targets in IST, not evide
 
 ## Milestone 2 · Entry and review · 17 December
 
-- [ ] Build a responsive landing page with a clear entry action and optional sample workload. Write LANDING_COPY.md. Require no account or email.
-- [ ] Ship manual entry end to end first. Add, edit, remove, persist, reload and clear lines. Include all model, request, token, task, quality, prefix and delay fields. Label averages and percentages. Validate before running the engine.
-- [ ] Add a server-only LLM parser with structured JSON, schema validation, timeout and clear errors. Mark inferred fields and preserve edits. Require review before calculation. Document prompts and actual experiments in PROMPTS.md.
-- [ ] Before enabling paid calls, enforce per-IP limits and input bounds. Use a dedicated key, atomic shared daily ledger and conservative pre-call reservations for maximum possible charges including retries. Refuse calls without budget certainty. Keep total key spend within $5/day across all visitors, document reset timezone and test concurrent requests. Keep manual mode available.
-- [ ] Test valid extraction, invalid model IDs, malformed JSON, timeout and cap exhaustion. Include at least two automated LLM output validation tests.
+- [x] Build a responsive landing page with a clear entry action and optional sample workload. Write LANDING_COPY.md. Require no account or email.
+- [x] Ship manual entry end to end first. Add, edit, remove, persist, reload and clear lines. Include all model, request, token, task, quality, prefix and delay fields. Label averages and percentages. Validate before running the engine.
+- [x] Add a server-only LLM parser with structured JSON, schema validation, timeout and clear errors. Mark inferred fields and preserve edits. Require review before calculation. Document prompts and actual experiments in PROMPTS.md.
+- [x] Implement per-IP limits, bounded input and a shared atomic USD 5 daily ledger with pre-call reservations. The AI route requires a dedicated key and verified pricing configuration before any paid call. Manual mode remains available.
+- [x] Test valid extraction, invalid model IDs, malformed JSON, timeout and cap exhaustion. Include at least two automated LLM output validation tests.
 
 **Exit check** — A two-workload example survives reload. Both confirmed AI input and equivalent manual input yield identical results. With the key removed the manual path remains usable.
 

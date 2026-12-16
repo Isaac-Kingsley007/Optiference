@@ -35,11 +35,19 @@ TypeScript matches the App Router scaffold and keeps the data contracts explicit
 
 See the [cost engine specification](docs/COST_ENGINE.md), [pricing sources](PRICING_SOURCES.md), [tier rationale](MODEL_TIERS.md) and [generated example](docs/engine-example.json).
 
-## Planned app integration
+## App integration
 
-Manual entry will send reviewed workloads to the engine. Plain-English intake will send a bounded description to a server-only LLM adapter, validate its structured output and return it for user review. The engine will calculate the report after confirmation. The public report will be a stored snapshot with a public field allowlist. Contact details and delivery consent will be stored separately.
+### Workload entry and AI intake
 
-The planned intake service will cap request size, output tokens and execution time and reserve a conservative charge against a shared atomic ledger before each billable LLM call. Calls stop when the service cannot reserve enough of the global USD 5 daily limit. Manual entry remains available in that case and during LLM failures.
+The browser persists editable workload fields in localStorage. Both manual and extracted values pass through the same workload validation and deterministic engine. The server-only Gemini route streams at most 12,000 request bytes and extracts up to four lines from 2,500 characters. It requests structured JSON, checks the response against Zod and returns neutral errors. The Gemini request uses an eight-second timeout, one candidate, no retries, no tools and a 4,096 visible-output limit.
+
+Neon shares the 15-minute rate counters and daily budget between instances. On Vercel the endpoint uses the platform-provided client IP header and stores a keyed hash. Local development shares one IP bucket. The atomic reservation uses a conditional Postgres upsert and inserts its reservation ID in the same statement. It reserves $2.20 per call against $5 per UTC day, using the full published input and output limits, a full context worth of reasoning, and headroom. Confirmed metadata reconciles at $0.25 input and $1.50 output per million tokens, including thinking. Uncertain charges keep the reservation. At the end of the UTC day the endpoint blocks new reservations for 30 seconds to allow in-flight calls to finish before reset.
+
+Use a dedicated key for this endpoint and the same database for every instance using that key. Set GEMINI_PRICING_VALID_UNTIL to the date through which the verified rates may be used. Expired pricing, missing configuration and database errors disable paid intake. Budget accounting assumes text-only Standard billing for this fixed endpoint. Recheck the model limits and rates before extending the date. [Gemini pricing and limits](https://aistudio.google.com/docs/models/gemini-3.1-flash-lite) · [Vercel request headers](https://vercel.com/docs/headers/request-headers)
+
+Apply the SQL schema with `node --env-file=.env.local scripts/migrate-intake.mjs`. Configure the four server variables listed in `.env.example`. Generate a separate random INTAKE_IP_SECRET of at least 32 characters. Keep the Neon connection string and Gemini key server-side.
+
+The planned public report will be a stored snapshot with a public field allowlist. Contact details and delivery consent will be stored separately.
 
 At 10,000 reports a day, cache the catalogue per worker and benchmark the bounded per-line scenario scan against percentile latency targets. Index public snapshot IDs for reads, set retention for stale reports and queue email delivery with idempotency keys. Keep the shared AI ceiling and use manual entry for traffic above its capacity.
 
