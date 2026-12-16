@@ -535,6 +535,7 @@
         "mode": "implicit",
         "minPrefixTokens": 4096,
         "blockTokens": null,
+        "nonCacheableTailTokens": 2050,
         "retention": "best effort"
       },
       "batchWindowHours": 24,
@@ -575,6 +576,7 @@
         "mode": "implicit",
         "minPrefixTokens": 4096,
         "blockTokens": null,
+        "nonCacheableTailTokens": 2050,
         "retention": "best effort"
       },
       "batchWindowHours": 24,
@@ -615,6 +617,7 @@
         "mode": "implicit",
         "minPrefixTokens": 4096,
         "blockTokens": null,
+        "nonCacheableTailTokens": 2050,
         "retention": "best effort"
       },
       "batchWindowHours": 24,
