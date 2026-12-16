@@ -82,11 +82,11 @@ export function WorkloadEditor() {
       makeDraft({ ...common, monthlyRequests: "200000", averageInputTokens: "700", averageOutputTokens: "30", task: "classificationExtraction", delayTolerantPercent: "100" })].slice(0, maxLines))
   }
 
-  return <section id="workloads" className="surface">
-    <div className="toolbar"><div><h2>Workload editor</h2><p>Add one line per model and task.</p></div>
-      <button type="button" onClick={sample} disabled={drafts.length > maxLines - 2}>Try an example</button>
+  return <section id="workloads" className="rounded-2xl border border-line bg-surface p-[clamp(15px,4vw,34px)]">
+    <div className="flex flex-wrap items-center gap-3 justify-between"><div><h2 className="text-3xl font-bold">Workload editor</h2><p className="text-muted">Add one line per model and task.</p></div>
+      <button className="inline-block min-h-10.5 cursor-pointer rounded-md border border-line px-4 py-2 disabled:cursor-default disabled:opacity-50" type="button" onClick={sample} disabled={drafts.length > maxLines - 2}>Try an example</button>
     </div>
-    {storageError && <p role="status">Draft storage is unavailable in this browser.</p>}
+    {storageError && <p className="text-muted" role="status">Draft storage is unavailable in this browser.</p>}
     {drafts.length > 0 && <AiIntake remaining={maxLines - drafts.filter(hasEdits).length}
       onAppend={lines => update([...drafts.filter(hasEdits), ...lines])} />}
     <form onSubmit={calculate} noValidate>
@@ -96,45 +96,45 @@ export function WorkloadEditor() {
           const status = draft.status[field]
           const issue = errors[id]
           const props = { id, value: draft.values[field], "aria-invalid": Boolean(issue), "aria-describedby": id + "-help" }
-          return <div key={field} className="field">
-            <label htmlFor={id}>{label}</label>
-            {options ? <select {...props} onChange={event => change(draft, field, event.target.value)}>
+          return <div key={field} className="grid min-w-0 content-start gap-1">
+            <label className="font-semibold" htmlFor={id}>{label}</label>
+            {options ? <select className="w-full min-h-10.5 rounded-md border border-line bg-canvas p-2 aria-invalid:border-red-300" {...props} onChange={event => change(draft, field, event.target.value)}>
               <option value="">Choose…</option>{options.map(([value, name]) => <option key={value} value={value}>{name}</option>)}
-            </select> : <input {...props} inputMode="decimal" maxLength={120} onChange={event => change(draft, field, event.target.value)} />}
-            <small id={id + "-help"}>{issue ? <span className="error">{issue}</span> : hint}{status && <span className="field-status"> {status}</span>}</small>
+            </select> : <input className="w-full min-h-10.5 rounded-md border border-line bg-canvas p-2 aria-invalid:border-red-300" {...props} inputMode="decimal" maxLength={120} onChange={event => change(draft, field, event.target.value)} />}
+            <small className="text-muted" id={id + "-help"}>{issue ? <span className="text-red-300">{issue}</span> : hint}{status && <span className="font-semibold text-accent capitalize"> {status}</span>}</small>
           </div>
         }
-        return <fieldset key={draft.lineId}>
-          <legend>Workload {index + 1}</legend>
-          <div className="fields">
+        return <fieldset className="my-5 min-w-0 rounded-lg border border-line p-4" key={draft.lineId}>
+          <legend className="px-2 text-lg font-semibold">Workload {index + 1}</legend>
+          <div className="mt-3 mb-4 grid grid-cols-[repeat(auto-fit,minmax(min(205px,100%),1fr))] gap-3.5">
             {control("provider", "Provider", providers.map(provider => [provider, providerLabels[provider]]))}
             {control("modelId", "Model", models.filter(model => model.provider === draft.values.provider).map(model => [model.modelId, model.name]))}
             {control("task", "Task", tasks.map(task => [task, taskLabels[task]]))}
             {control("quality", "Required quality", qualityLevels.map(quality => [quality, quality]))}
             {numericControls.map(([field, label, hint]) => control(field, label, undefined, hint))}
           </div>
-          <button type="button" disabled={drafts.length < 2} onClick={() => update(drafts.filter(line => line.lineId !== draft.lineId))}>Remove workload {index + 1}</button>
+          <button className="inline-block min-h-10.5 cursor-pointer rounded-md border border-line px-4 py-2 disabled:cursor-default disabled:opacity-50" type="button" disabled={drafts.length < 2} onClick={() => update(drafts.filter(line => line.lineId !== draft.lineId))}>Remove workload {index + 1}</button>
         </fieldset>
       })}
-      {requiresReview && <label className="mb-4 flex items-center gap-2">
+      {requiresReview && <label className="mb-4 flex items-center gap-2 font-semibold">
         <input type="checkbox" checked={reviewed} onChange={event => setReviewed(event.target.checked)} />
         I reviewed the provided, inferred and missing fields.
       </label>}
-      <div className="toolbar actions">
-        <button type="button" disabled={!drafts.length || drafts.length >= maxLines} onClick={() => update([...drafts, makeDraft()])}>Add workload</button>
-        <button type="button" disabled={!drafts.length} onClick={() => update([makeDraft()])}>Reset draft</button>
-        <button className="primary" disabled={!drafts.length || (requiresReview && !reviewed)}>Calculate costs</button>
+      <div className="flex flex-wrap items-center gap-3">
+        <button className="inline-block min-h-10.5 cursor-pointer rounded-md border border-line px-4 py-2 disabled:cursor-default disabled:opacity-50" type="button" disabled={!drafts.length || drafts.length >= maxLines} onClick={() => update([...drafts, makeDraft()])}>Add workload</button>
+        <button className="inline-block min-h-10.5 cursor-pointer rounded-md border border-line px-4 py-2 disabled:cursor-default disabled:opacity-50" type="button" disabled={!drafts.length} onClick={() => update([makeDraft()])}>Reset draft</button>
+        <button className="inline-block min-h-10.5 cursor-pointer rounded-md border border-line px-4 py-2 disabled:cursor-default disabled:opacity-50 bg-accent font-bold text-canvas" disabled={!drafts.length || (requiresReview && !reviewed)}>Calculate costs</button>
       </div>
-      {Object.keys(errors).length > 0 && <p role="alert">Review the highlighted fields before calculating.</p>}
+      {Object.keys(errors).length > 0 && <p className="text-red-300" role="alert">Review the highlighted fields before calculating.</p>}
     </form>
-    {report && <div className="estimate" role="status">
-      <h3>Monthly estimate</h3>
-      <dl>{([
+    {report && <div className="mt-5 border-t border-line pt-4" role="status">
+      <h3 className="text-lg font-semibold">Monthly estimate</h3>
+      <dl className="mt-3 mb-4 grid grid-cols-[repeat(auto-fit,minmax(min(205px,100%),1fr))] gap-3.5">{([
         ["Current", report.totals.currentMonthlyUsd],
         ["Optimised", report.totals.optimisedMonthlyUsd],
         ["Savings", report.totals.monthlySavingsUsd],
-      ] as const).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value === null ? "Unavailable" : new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(value))}</dd></div>)}</dl>
-      {report.lines.flatMap(line => line.warnings.map(warning => <p key={line.workload.lineId + warning}>{warning}</p>))}
+      ] as const).map(([label, value]) => <div key={label}><dt>{label}</dt><dd className="text-2xl font-semibold">{value === null ? "Unavailable" : new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(value))}</dd></div>)}</dl>
+      {report.lines.flatMap(line => line.warnings.map(warning => <p className="text-muted" key={line.workload.lineId + warning}>{warning}</p>))}
     </div>}
   </section>
 }
