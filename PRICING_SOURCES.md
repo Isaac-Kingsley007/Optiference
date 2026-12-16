@@ -107,6 +107,8 @@ Supporting documentation
 
 Carbon, Neon and Hydrogen cover Gemini 4. Flash-Lite adds lower-cost text options. Gemini 4 implicit cache needs 4,096 tokens, with best-effort retention and no storage fee. Refresh before 2027-01-12 when Google schedules a write-pricing change. Default synchronous output limit shown separately from long decode. Flash-Lite storage applies to explicit caching only. Check minimums and storage duration before recommending. Use the model pages for Flash-Lite batch storage rates.
 
+- Gemini 4 cache eligibility also excludes the trailing 2,050 input tokens from the cached rate. Phase 1 caps the eligible repeated prefix accordingly. [Google GenerateContent caching guide](https://aistudio.google.com/docs/caching?generate-content=true) — checked 2026-12-16.
+
 ### Gemini 4 Carbon (gemini-4-carbon)
 
 - gemini-4-carbon: input $4 / output $20 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-16
@@ -151,6 +153,8 @@ Supporting documentation
 ## Mistral
 
 Large, Small and Ministral span the selected general text range. Model pages list batching. Batch rates use the published 50% discount. Confirm the job deadline before including savings for a strict 24-hour limit. Cache reads use the documented 10% default unless overridden, with 64-token blocks. No combined discount assumed.
+
+- Mistral's default 24-hour setting is a job expiry. Unfinished jobs can expire. Phase 1 leaves the batch completion field unverified. [Mistral Batch Processing](https://docs.mistral.ai/inference/batch-processing#faq) — checked 2026-12-16.
 
 ### Mistral Large 4 (mistral-large)
 

@@ -1,0 +1,81 @@
+{
+  "input": {
+    "workloads": [
+      {
+        "lineId": "summary",
+        "provider": "openai",
+        "modelId": "a",
+        "monthlyRequests": 100000,
+        "averageInputTokens": 1000,
+        "averageOutputTokens": 200,
+        "task": "summarisation",
+        "quality": "good enough is fine",
+        "repeatedPrefixPercent": 40,
+        "delayTolerantPercent": 50
+      }
+    ],
+    "assumptions": {
+      "summary": {
+        "routing": {
+          "confirmed": false,
+          "easyPercent": 0
+        },
+        "cacheByModel": {
+          "openai:b": {
+            "standard": {
+              "hitPercent": 75
+            }
+          }
+        }
+      }
+    }
+  },
+  "output": {
+    "totals": {
+      "currentMonthlyUsd": "1600",
+      "currentAnnualUsd": "19200",
+      "currentMonthlyRangeUsd": null,
+      "optimisedMonthlyUsd": "345",
+      "optimisedAnnualUsd": "4140",
+      "monthlySavingsUsd": "1255",
+      "annualSavingsUsd": "15060",
+      "savingsPercent": "78.4375",
+      "contributionsUsd": {
+        "switching": "1100",
+        "caching": "60",
+        "batching": "95",
+        "routing": "0"
+      },
+      "withMeterlineMonthlyUsd": "345",
+      "meterlineAdditionalMonthlySavingsUsd": "0",
+      "totalMonthlySavingsWithMeterlineUsd": "1255"
+    },
+    "recommendation": "Switch to Model B, cache the eligible prefix and batch delay-tolerant requests.",
+    "stagesUsd": {
+      "list": "500",
+      "cacheAllowed": "440",
+      "optimised": "345"
+    },
+    "segments": [
+      {
+        "mode": "cache",
+        "requests": "50000",
+        "monthlyUsd": "220"
+      },
+      {
+        "mode": "batch",
+        "requests": "50000",
+        "monthlyUsd": "125"
+      }
+    ],
+    "excluded": [
+      {
+        "name": "Model C",
+        "reasons": [
+          "The task tier is below the selected requirement."
+        ]
+      }
+    ],
+    "meterlineOfferMonthlyUsd": "400"
+  }
+}

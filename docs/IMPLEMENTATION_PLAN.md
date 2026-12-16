@@ -26,10 +26,10 @@ Inspect actual progress before starting. The dates are targets in IST, not evide
 
 ## Milestone 1 · Catalogue and cost engine · 16 December
 
-- [ ] Define shared workload, catalogue and result types. Validate data at ingestion. Establish stable IDs, versioned prices, task evidence, unknown-value handling and consistent USD units.
-- [ ] Implement the worked synthetic fixture from COST_ENGINE.md first. Keep it in test data. Implement baseline, quality filters, single-model comparison, routing, caching, batch interaction, committed capacity and reconciliation in small steps.
+- [x] Define shared workload, catalogue and result types. Validate data at ingestion. Establish stable IDs, versioned prices, task evidence, unknown-value handling and consistent USD units.
+- [x] Implement the worked synthetic fixture from COST_ENGINE.md. Keep it in test data. Implement baseline, quality filters, single-model comparison, routing, caching, batch interaction, committed capacity and reconciliation.
 - [ ] Research current flagship, mid-tier and smallest offerings for OpenAI, Anthropic, Gemini, Mistral, DeepSeek and one hosted open-weight provider. Record official rates and dates in PRICING_SOURCES.md. Cover all six tasks in MODEL_TIERS.md with evidence per placement. Continue verification in parallel if needed. Flag gaps and never silently fill them.
-- [ ] Compare three qualifying alternatives per line when available. Provide plain reasons, exclusions, assumptions and an unchanged option. Write at least five engine tests including the overlapping-discount case.
+- [x] Compare three qualifying alternatives per line when available. Provide plain reasons, exclusions, assumptions and an unchanged option. Write at least five engine tests including the overlapping-discount case.
 
 **Exit check** — Running tests without API keys reproduces $1,600 current, $345 proposed and $15,060 annual savings. A failed quality requirement excludes the cheaper option. Production catalogue gaps remain visible until resolved.
 

@@ -1,0 +1,45 @@
+# Optiference architecture
+
+Optiference estimates text inference expenditure from workload measurements and a versioned catalogue. The Phase 1 engine lives in the existing root Next.js package and runs without an app, database or API key.
+
+## Phase 1 data flow
+
+~~~mermaid
+flowchart LR
+    Workloads["Workload JSON and assumptions"] --> Input["Zod input validation"]
+    Research["Model, price and task tier JSON"] --> Catalogue["Catalogue schema validation and key joins"]
+    Catalogue --> Baseline["List-price baseline and eligibility"]
+    Input --> Baseline
+    Baseline --> Scenarios["Price feasible allocations and request pools"]
+    Scenarios --> Winner["Select independent plan and reconcile savings"]
+    Scenarios --> Offer["Compare Meterline whole-line offer"]
+    Winner --> Report["Versioned JSON result"]
+    Offer --> Report
+~~~
+
+- **Catalogue.** Three local files hold endpoint metadata, pricing bands and task evidence. The loader checks record coverage, keys, rate ranges, source links, threshold coverage and cache rules. Missing values remain explicit. The test suite imports the production loader, so catalogue validation runs with the suite.
+- **Inputs.** Pass up to 50 independent lines to `optimiseWorkloads(workloads, catalogue, assumptions)`. Workload fields and assumption values use percentages from 0 to 100. The engine converts them at the calculation boundary. `calculateCurrentExpenditure(workload, catalogue, assumptions)` returns the list-price breakdown without running scenario selection. Both APIs accept assumptions keyed by workload ID.
+- **Calculation.** The engine prices whole requests using flat rates, average-input thresholds or an explicit DeepSeek peak traffic share. It considers retaining the current model, full switching and routing between eligible models. Each allocation compares ordinary, cache, partial batch and jointly priced cache plus batch pools. Savings follow successive subtotals on the winning allocation. Meterline's 20% offer is compared separately with that technical result.
+- **Report.** The result uses decimal strings for costs and includes line and aggregate savings, up to three qualifying single models, provisional and ineligible comparisons, and a routing comparison where feasible. It also captures applied rates, source URLs, checked dates, traffic counts, assumptions and catalogue versions. Zod validates and copies the report for snapshotting.
+
+TypeScript matches the App Router scaffold and keeps the data contracts explicit. Zod checks the shapes at runtime where JSON enters the engine. Decimal.js keeps currency arithmetic independent of JavaScript binary rounding. Vitest runs the deterministic engine and catalogue checks with fixture data and no credentials.
+
+## Assumptions that affect recommendations
+
+- Default text limits apply. The context check uses average input plus average output. Larger individual requests can still exceed limits. Gemini long decode would require a separate workload mode.
+- If a tier requires workload validation or an endpoint is a preview, the user must confirm representative tests for that workload. The existing model still supplies a baseline when it cannot be recommended. Unknown prices or capability gaps can suppress combined savings.
+- Unknown timing produces a range. Current-model comparisons use the lower endpoint as a conservative reference. Time-priced replacements need a peak traffic share to enter the ranking. Derive the share using the report's UTC schedule and actual request distribution. Cache and capacity discounts on an endpoint with unknown timing are withheld.
+- Separate cache projections apply to standard and batch request pools. Supply hit and write shares that account for each TTL. Explicit storage uses projected cumulative prefix retention hours divided by requests in the pool. A billed write replaces the prefix's ordinary input charge. Each pool allows for at least one cold request.
+- Gemini 4 keeps 2,050 trailing tokens at the corresponding ordinary input rate. Flash-Lite explicit cache savings require a verified prefix minimum. For Mistral, the provider's 24-hour batch timeout can expire unfinished jobs, so this snapshot leaves the completion window unverified. Exact Groq and DeepSeek cache minimums are absent from the snapshot.
+- Routing uses a lower catalogue position as a proxy for a smaller model and also requires lower workload list cost. The initial 25% split is illustrative. The primary comparison requires confirmation that the user can identify easy requests. Mixing two models under the same workload assumptions often loses on price to a full switch.
+
+See the [cost engine specification](docs/COST_ENGINE.md), [pricing sources](PRICING_SOURCES.md), [tier rationale](MODEL_TIERS.md) and [generated example](docs/engine-example.json).
+
+## Planned app integration
+
+Manual entry will send reviewed workloads to the engine. Plain-English intake will send a bounded description to a server-only LLM adapter, validate its structured output and return it for user review. The engine will calculate the report after confirmation. The public report will be a stored snapshot with a public field allowlist. Contact details and delivery consent will be stored separately.
+
+The planned intake service will cap request size, output tokens and execution time and reserve a conservative charge against a shared atomic ledger before each billable LLM call. Calls stop when the service cannot reserve enough of the global USD 5 daily limit. Manual entry remains available in that case and during LLM failures.
+
+At 10,000 reports a day, cache the catalogue per worker and benchmark the bounded per-line scenario scan against percentile latency targets. Index public snapshot IDs for reads, set retention for stale reports and queue email delivery with idempotency keys. Keep the shared AI ceiling and use manual entry for traffic above its capacity.
+

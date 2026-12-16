@@ -35,7 +35,7 @@ Use USD per million tokens throughout. Keep decimal precision through aggregatio
     P, Q = ordinary input and output prices
     baseline = N × (I × P + O × Q) / M
 
-For tiered endpoints apply the published rule, including whether crossing a boundary reprices the whole request. Missing baseline rates produce a specific validation error. Do not silently omit an invalid line from a combined total. Missing optional prices disable only that option.
+For tiered endpoints apply the published rule, including whether crossing a boundary reprices the whole request. A missing required baseline rate produces an unpriced result and suppresses the affected combined totals. Missing optional prices disable only that option.
 
 ### Step 1. Compare model choices
 
@@ -102,3 +102,12 @@ Technical savings are $1,255 monthly and $15,060 annually. Contributions are $1,
 - Exercise delay shares 0 and 1, explicit stacking allowed and unsupported, both commitment examples, and a long-context threshold.
 - Test unverified prices, zero-cost baseline, unknown tasks, equal-cost ties, no eligible candidates, invalid percentages and mixed workloads.
 - Assert deterministic output, no mutation, exact traffic conservation, chart reconciliation before rounding and stable saved snapshots after catalogue updates. Document actual tests in TESTS.md.
+
+## Phase 1 implementation details
+
+The engine entry point is [lib/engine/index.ts](../lib/engine/index.ts). It accepts bounded percentage fields from 0 to 100 and assumptions keyed by line ID. It keeps USD amounts as decimal strings through report generation. The checked-in [example input and report excerpt](engine-example.json) is generated and verified by Vitest.
+
+- Unknown required baseline pricing yields an explicit unpriced result and suppresses affected aggregates. With unknown DeepSeek peak share, the baseline reports its endpoint range. Recommendations use the lower bound for comparison and exclude other time-priced endpoints until the user supplies a peak share.
+- Cache assumptions are per model and service pool. A priced-write cache requires the write share and the selected TTL. An explicit-storage pool requires the projected total prefix-hours divided by the number of requests in that pool. Supply estimates that account for expiry and new cache entries. The first request is treated as cold. The Gemini 4 rules cap cached tokens to leave 2,050 trailing tokens at ordinary rates.
+- A model with an unknown applicable token limit, insufficient evidence or a preview or proxy placement awaiting validation stays out of the ranking. Its existing list-price baseline remains available when priced. The cheapest single-model list price and the top three optimised single models are exposed separately.
+- If the baseline and all compatible alternatives have zero technical savings, the result favours keeping the current configuration when it meets the required constraints. An increase required to meet the selected tier is shown as signed savings.
