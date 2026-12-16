@@ -18,8 +18,8 @@ Inspect actual progress before starting. The dates are targets in IST, not evide
 ## Milestone 0 · Verify setup · 15–16 December
 
 - [ ] Inspect git status, package.json, framework guidance, pnpm lockfile and existing routes. Run the existing app. Do not recreate it.
-- [ ] Configure strict TypeScript, ESLint, Vitest and a production build. Provide pnpm lint, pnpm typecheck, pnpm test and pnpm build. Add a real first test such as rejecting out-of-range percentages.
-- [ ] Add .github/workflows/ci.yml on pushes to main. Use compatible Node and pnpm versions, frozen lockfile, lint, type-check and non-watch tests. Keep secrets unnecessary in CI.
+- [x] Configure strict TypeScript, ESLint, Vitest and a production build. Provide pnpm lint, pnpm typecheck, pnpm test and pnpm build. Add a real first test such as rejecting out-of-range percentages.
+- [x] Add .github/workflows/ci.yml on pushes to main. Use compatible Node and pnpm versions, frozen lockfile, lint, type-check and non-watch tests. Keep secrets unnecessary in CI.
 - [ ] Start README.md, ARCHITECTURE.md and BUILD_LOG.md with verified information. Describe the anonymous flow and storage boundary. Check that .env.local is ignored.
 
 **Exit check** — A fresh install runs locally, scripts pass and CI configuration is present. Confirm remote checks separately after a push.
