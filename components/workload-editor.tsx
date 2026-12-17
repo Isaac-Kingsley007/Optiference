@@ -6,6 +6,7 @@ import { productionCatalogue } from "@/lib/engine/production-catalogue"
 import { providers, qualityLevels, tasks, type Workload } from "@/lib/engine/schemas"
 import { draftsSchema, makeDraft, maxLines, models, validateDraft, type Draft, type Field } from "@/lib/workloads"
 import { AiIntake } from "./ai-intake"
+import { SavingsReport } from "./savings-report"
 
 const storageKey = "optiference-draft-v1"
 const providerLabels = { openai: "OpenAI", anthropic: "Anthropic", google: "Google Gemini", mistral: "Mistral", deepseek: "DeepSeek", groq: "Groq" }
@@ -82,7 +83,7 @@ export function WorkloadEditor() {
       makeDraft({ ...common, monthlyRequests: "200000", averageInputTokens: "700", averageOutputTokens: "30", task: "classificationExtraction", delayTolerantPercent: "100" })].slice(0, maxLines))
   }
 
-  return <section id="workloads" className="rounded-2xl border border-line bg-surface p-[clamp(15px,4vw,34px)]">
+  return <section id="workloads" tabIndex={-1} className="rounded-2xl border border-line bg-surface p-[clamp(15px,4vw,34px)]">
     <div className="flex flex-wrap items-center gap-3 justify-between"><div><h2 className="text-3xl font-bold">Workload editor</h2><p className="text-muted">Add one line per model and task.</p></div>
       <button className="inline-block min-h-10.5 cursor-pointer rounded-md border border-line px-4 py-2 disabled:cursor-default disabled:opacity-50" type="button" onClick={sample} disabled={drafts.length > maxLines - 2}>Try an example</button>
     </div>
@@ -127,15 +128,7 @@ export function WorkloadEditor() {
       </div>
       {Object.keys(errors).length > 0 && <p className="text-red-300" role="alert">Review the highlighted fields before calculating.</p>}
     </form>
-    {report && <div className="mt-5 border-t border-line pt-4" role="status">
-      <h3 className="text-lg font-semibold">Monthly estimate</h3>
-      <dl className="mt-3 mb-4 grid grid-cols-[repeat(auto-fit,minmax(min(205px,100%),1fr))] gap-3.5">{([
-        ["Current", report.totals.currentMonthlyUsd],
-        ["Optimised", report.totals.optimisedMonthlyUsd],
-        ["Savings", report.totals.monthlySavingsUsd],
-      ] as const).map(([label, value]) => <div key={label}><dt>{label}</dt><dd className="text-2xl font-semibold">{value === null ? "Unavailable" : new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(Number(value))}</dd></div>)}</dl>
-      {report.lines.flatMap(line => line.warnings.map(warning => <p className="text-muted" key={line.workload.lineId + warning}>{warning}</p>))}
-    </div>}
+    {report && <SavingsReport report={report} />}
   </section>
 }
 
