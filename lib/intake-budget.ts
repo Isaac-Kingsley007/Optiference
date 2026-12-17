@@ -3,6 +3,7 @@ import { createHmac } from "node:crypto"
 import { isIP } from "node:net"
 
 export const dailyCap = 5_000_000
+export const intakeWindowMinutes = 5
 // Reserve for maximum input, full context worth of reasoning, and maximum
 // visible output at verified Standard text rates, plus headroom.
 export const reservationMicros = 2_200_000
@@ -21,7 +22,7 @@ export function createBudget(databaseUrl: string) {
     async allowIp(client: string) {
       const rows = await sql()`
         INSERT INTO intake_rate (bucket, client, calls)
-        VALUES (date_bin(interval '15 minutes', now(), timestamptz '2000-01-01 UTC'), ${client}, 1)
+        VALUES (date_bin(make_interval(mins => ${intakeWindowMinutes}::integer), now(), timestamptz '2000-01-01 UTC'), ${client}, 1)
         ON CONFLICT (bucket, client) DO UPDATE SET calls = intake_rate.calls + 1
         WHERE intake_rate.calls < 4 RETURNING calls
       `

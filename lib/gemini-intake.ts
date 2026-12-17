@@ -57,7 +57,10 @@ export async function extractGemini(description: string, key: string, signal: Ab
         responseMimeType: "application/json", responseJsonSchema },
     }),
   })
-  if (!response.ok) throw new Error("Gemini request failed")
+  
+  if (!response.ok) {
+    throw new Error("Gemini request failed")
+  }
   const parsed = envelope.parse(await response.json())
   const candidate = parsed.candidates[0]
   if (candidate.finishReason !== "STOP") throw new Error("Gemini response incomplete")

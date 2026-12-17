@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { clientKey, confirmedCost, createBudget } from "@/lib/intake-budget"
+import { clientKey, confirmedCost, createBudget, intakeWindowMinutes } from "@/lib/intake-budget"
 import { extractGemini, maxDescription, maxRequestBytes } from "@/lib/gemini-intake"
 
 export const maxDuration = 30
@@ -45,9 +45,9 @@ export async function POST(request: Request) {
   const id = crypto.randomUUID()
   const budget = createBudget(DATABASE_URL)
   try {
-    if (!await budget.allowIp(client)) return fail("Too many AI requests. Try again after this 15-minute window.", 429)
+    if (!await budget.allowIp(client)) return fail("Too many AI requests. Try again within " + intakeWindowMinutes + " minutes.", 429)
     if (!await budget.reserve(id)) return fail("AI intake is paused for the daily budget or UTC reset.", 429)
-  } catch { return fail("AI intake cannot verify its spending limits.", 503) }
+  } catch(error) {console.log(error); return fail("AI intake cannot verify its spending limits.", 503) }
 
   try {
     const { extracted, usage } = await extractGemini(description, GEMINI_API_KEY)
@@ -58,6 +58,12 @@ export async function POST(request: Request) {
     }
     return Response.json(extracted)
   } catch (error) {
+    if (process.env.NODE_ENV === "development") {
+      // Let local debugging retry failures without keeping an estimated charge.
+      try { await budget.reconcile(id, 0) }
+      catch { /* Keep the hold if Neon cannot release it. */ }
+    }
+    console.log(error)
     const timedOut = error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError")
     return fail(timedOut ? "AI intake timed out." : "AI intake could not read the description.", timedOut ? 504 : 502)
   }
