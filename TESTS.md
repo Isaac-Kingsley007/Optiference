@@ -36,6 +36,8 @@ The cases in [lib/engine/catalogue.test.ts](lib/engine/catalogue.test.ts) also r
 
 For static and build checks run `pnpm lint`, `pnpm typecheck` and `pnpm build`.
 
+[lib/report-actions.test.ts](lib/report-actions.test.ts) checks the report action at $49.99, $50, $1,000 and $1,000.01, below-cent precision near the thresholds, zero or negative savings and unresolved totals. Run it with `pnpm exec vitest run lib/report-actions.test.ts`.
+
 The cases in [lib/intake.test.ts](lib/intake.test.ts) verify two-line draft JSON restoration, duplicate IDs and invalid shares, inferred and missing fields, invalid extracted IDs and field shapes, equivalence of manual and AI calculations, malformed Gemini JSON, timeout without retry, withholding an unmentioned model, and confirmed or uncertain billing metadata.
 
 The same file also contains an opt-in concurrent Postgres test. Apply the intake migration to an isolated Neon test database, set INTAKE_TEST_DATABASE_URL for the test process, and run `pnpm exec vitest run lib/intake.test.ts`. It verifies the four-request IP limit and two simultaneous $2.20 reservations under the $5 ceiling. It releases its own reservations afterward. The default CI suite skips this test and uses no real keys.
