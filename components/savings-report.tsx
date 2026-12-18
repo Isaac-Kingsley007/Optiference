@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef } from "react"
 import type { LineReport, OptimisationReport, Segment } from "@/lib/engine/results"
-import { reportAction } from "@/lib/report-actions"
+import { ReportSharing } from "./report-sharing"
 
 const usd = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" })
 const money = (value: string | null) => value === null ? "Unavailable" : usd.format(Number(value))
@@ -88,28 +88,6 @@ function WorkloadResult({ line, index }: { line: LineReport; index: number }) {
   </article>
 }
 
-function NextAction({ totals }: { totals: OptimisationReport["totals"] }) {
-  const kind = reportAction(totals.monthlySavingsUsd)
-  const [interested, setInterested] = useState(false)
-  if (kind === "review") return <div className={panel}>
-    <h4 className="font-bold">Review your next change</h4>
-    <p className="mt-1 text-muted">Check the recommended workloads and adjust any estimated inputs.</p>
-    <a className={action + " mt-3"} href="#workloads">Revise inputs</a>
-  </div>
-
-  const high = kind === "meterline-call"
-  return <div className={panel + (high ? " border-accent" : "")}>
-    <h4 className="text-lg font-bold">{high ? "Discuss your savings with Meterline" : "Limited savings for this setup"}</h4>
-    <p className="mt-1 text-muted">{high
-      ? "Meterline is fictional. This report does not include a live booking service."
-      : "Your independent savings are below $50 a month. Price alerts are not active yet."}</p>
-    <button className={action + " mt-3 cursor-pointer bg-accent text-canvas"} type="button" aria-pressed={interested} onClick={() => setInterested(!interested)}>
-      {high ? "Mark interest in a Meterline call" : "Tell me when prices drop for my stack"}
-    </button>
-    <p role="status" className="mt-2 text-sm text-muted">{interested ? "Interest noted for this report session. No booking, signup or notification was sent." : "You can mark interest during this report session."}</p>
-  </div>
-}
-
 export function SavingsReport({ report }: { report: OptimisationReport }) {
   const section = useRef<HTMLElement>(null)
   useEffect(() => { section.current?.focus() }, [report])
@@ -163,7 +141,7 @@ export function SavingsReport({ report }: { report: OptimisationReport }) {
           : "offer unavailable"}</li>)}</ul>
       </details>}
     </aside>
-    <NextAction key={totals.monthlySavingsUsd} totals={totals} />
+    <ReportSharing report={report} />
     <div className="space-y-3"><h4 className="text-xl font-bold">Workload breakdown</h4>
       {report.lines.map((line, index) => <WorkloadResult key={line.workload.lineId} line={line} index={index} />)}
     </div>
