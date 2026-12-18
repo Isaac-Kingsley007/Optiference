@@ -47,7 +47,13 @@ Use a dedicated key for this endpoint and the same database for every instance u
 
 Apply the SQL schema with `node --env-file=.env.local scripts/migrate-intake.mjs`. Configure the four server variables listed in `.env.example`. Generate a separate random INTAKE_IP_SECRET of at least 32 characters. Keep the Neon connection string and Gemini key server-side.
 
-The planned public report will be a stored snapshot with a public field allowlist. Contact details and delivery consent will be stored separately.
+### Saved reports and delivery
+
+Sharing requires explicit consent. The server validates the workloads and recalculates the estimate, then writes a versioned public projection to Neon under a random UUID. The public page and image use that stored projection, so a catalogue refresh does not change saved totals. They read only `saved_reports`. Report contacts and opt-in records live in separate tables with row-level security enabled and no public grants. The server connection owns the tables and remains private.
+
+The report endpoint bounds bodies to 24 KB and uses Neon-backed per-IP counters with separate buckets for sharing and contact submissions. Email may be requested after the report exists. Each report/email pair has one delivery record. Resend deduplicates concurrent requests and retries with a stable idempotency key. An unconfirmed send can be retried within 23 hours. After that the app keeps the existing record and link available. The UI distinguishes stored requests, provider acceptance, and uncertain delivery. Price-alert and call-interest consent are separate from report email. The app records those preferences and leaves automatic outreach for a later release.
+
+Apply the report migration with `node --env-file=.env.local scripts/migrate-reports.mjs`. Use an HTTPS `REPORT_SITE_URL` for the deployed origin, or use the Vercel deployment URL fallback. Set `RESEND_API_KEY` and `REPORT_FROM_EMAIL` to a Resend key and a verified sender address. Sharing works when email is unavailable. [Resend email API](https://resend.com/docs/api-reference/emails/send-email)
 
 At 10,000 reports a day, cache the catalogue per worker and benchmark the bounded per-line scenario scan against percentile latency targets. Index public snapshot IDs for reads, set retention for stale reports and queue email delivery with idempotency keys. Keep the shared AI ceiling and use manual entry for traffic above its capacity.
 

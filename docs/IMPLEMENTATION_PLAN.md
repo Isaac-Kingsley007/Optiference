@@ -56,10 +56,12 @@ The business drafts use the available interview notes. The candidate still needs
 
 ## Milestone 4 · Persistence, sharing and delivery · 19 December
 
-- [ ] Store a versioned snapshot for each report in a real backend. Use unguessable public IDs. Expose only approved report fields. Separate private leads and consent. Enforce database access controls and server-side validation.
-- [ ] After results, offer email delivery with optional company, role and spend band. Apply per-IP throttling and length limits. Handle duplicate requests, failed writes and email failures without losing results. Send a transactional link through a configured provider. Keep alert signup distinct.
-- [ ] Build anonymous report URLs, dynamic savings Open Graph images and X card tags. Show a disclosure about public model, volume and savings data. Keep contact fields and raw descriptions out of HTML, metadata, APIs and images.
+- [x] Store versioned snapshots in Neon under random public IDs. Validate on the server, allowlist public fields and keep contacts and consent in separate tables.
+- [x] Offer optional Resend delivery after results with company, role and spend band. Bound and throttle submissions, deduplicate delivery requests and keep price-alert consent separate.
+- [x] Build anonymous report URLs, dynamic savings Open Graph images and X card tags. Disclose public model, volume and savings data before sharing.
 - [ ] Deploy early enough to test a direct visit in a fresh browser. Verify links use the deployed origin. Handle missing IDs and inaccessible storage gracefully. Test real delivery to an authorised test inbox.
+
+Local verification used the configured Neon database and a fresh Chrome profile. It covered anonymous report access, missing IDs, lead deduplication, separate consent, public-field privacy, X metadata and PNG previews. Deployed-origin verification and actual inbox delivery still require a configured site and Resend sender.
 
 **Exit check** — A recipient can open the original snapshot after prices change. Public responses contain no private data. Confirm lead persistence, email receipt and preview independently.
 
