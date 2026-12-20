@@ -95,3 +95,23 @@
 **Tomorrow:**
 - Finish the remaining customer conversations, confirm approximate monthly spend and permission to publish quotes, and record what each conversation changed in the product.
 - Test opening a public report and receiving its email in an authorised test inbox. Check that the email and social preview use the live URL.
+
+## Day 5 — 2026-12-19
+
+**Hours worked:** 1
+
+**Shipped today:**
+- Finished the remaining customer conversations and collected notes on how participants monitor LLM spending, choose models, and decide whether to trust a cost calculator.
+- Identified two themes to carry into the write-up. Users want to know which data the app stores or shares, and teams need evidence that a cheaper model will handle their edge cases.
+
+**Learned:**
+- How to approach professionals for a short interview and ask about decisions they have actually made, such as how they chose their current model or what would make them switch.
+- How to ask follow up questions and capture specific answers and direct quotes for the write-up.
+
+**Stuck on:**
+- Listening closely and taking notes at the same time. It was difficult to capture the exact wording of an answer while thinking about the next follow up.
+
+**Tomorrow:**
+- Turn the interview notes into three entries in `CUSTOMER_CONVERSATIONS.md`, including each participant's approximate spend, direct quotes, biggest surprise, and the product decision it informed.
+- Run lint, type checking, tests, and the production build. Review the required submission documents and identify any missing evidence.
+- Deploy the app and verify the live workload flow, public report links and previews, email delivery, and mobile Lighthouse scores.
