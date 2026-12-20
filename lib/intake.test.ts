@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { optimiseWorkloads } from "./engine"
 import { productionCatalogue } from "./engine/production-catalogue"
+import { qualityLevels } from "./engine/schemas"
 import { extractGemini } from "./gemini-intake"
 import { extractionSchema, extractionToDrafts } from "./intake-schema"
 import { confirmedCost, createBudget } from "./intake-budget"
@@ -71,6 +72,20 @@ describe("workload intake", () => {
     expect(named.extracted.workloads[0].modelId.value).toBe(inputs.modelId)
     const ambiguous = await extractGemini("We use an Anthropic chatbot.", "test")
     expect(ambiguous.extracted.workloads[0].modelId).toEqual({ source: "missing", value: null })
+  })
+
+  it("sends Gemini the exact quality choices and accepts an unknown model left blank", async () => {
+    const missing = { source: "missing", value: null }
+    const output = { workloads: [{ ...provided, modelId: missing, quality: missing }] }
+    const fetchMock = vi.fn().mockResolvedValue(Response.json({
+      candidates: [{ finishReason: "STOP", content: { parts: [{ text: JSON.stringify(output) }] } }],
+    }))
+    vi.stubGlobal("fetch", fetchMock)
+    const result = await extractGemini("We use an Anthropic model but the exact variant is unknown.", "test")
+    const request = JSON.parse(fetchMock.mock.calls[0][1].body)
+    expect(request.generationConfig.responseJsonSchema.properties.workloads.items.properties.quality.properties.value)
+      .toEqual({ anyOf: [{ type: "string", enum: qualityLevels }, { type: "null" }] })
+    expect(result.extracted).toEqual(output)
   })
 
   it("charges thought tokens and retains uncertain reservations", () => {

@@ -46,3 +46,5 @@ The cases in [lib/intake.test.ts](lib/intake.test.ts) verify two-line draft JSON
 
 The same file also contains an opt-in concurrent Postgres test. Apply the intake migration to an isolated Neon test database, set INTAKE_TEST_DATABASE_URL for the test process, and run `pnpm exec vitest run lib/intake.test.ts`. It verifies the four-request IP limit and two simultaneous $2.20 reservations under the $5 ceiling. It releases its own reservations afterward. The default CI suite skips this test and uses no real keys.
 
+The intake suite also checks that the Gemini request schema uses the same quality choices as the manual editor and accepts a response with the model and quality left blank.
+
