@@ -74,3 +74,24 @@
 - Save report snapshots in Neon and give each one a public link that exposes models, volumes, and savings while keeping contact details and raw descriptions private.
 - Add optional email delivery after results, with rate limiting and separate consent for price alerts.
 - Generate a social preview showing the savings figure, then test opening a shared report in a fresh browser and receiving the report email.
+
+## Day 4 — 2026-12-18
+
+**Hours worked:** 3
+
+**Shipped today:**
+- Saved versioned report snapshots in Neon and gave each saved report a public link that opens without login. The link shows models, usage volumes, and savings while keeping contact details and raw AI descriptions private.
+- Configured Resend for optional report delivery after results are shown. The flow stores contact details separately, handles duplicate delivery requests, and asks for separate consent for price alerts.
+- Added social link previews for Open Graph and X that show the estimated monthly savings.
+- Verified locally that a fresh browser could open a shared report. Also checked missing links, preview privacy, and duplicate lead handling. The Milestone 4 commits were recorded after midnight IST on 19 December.
+
+**Learned:**
+- How to configure Resend with a sending key and sender address, and how the app's base URL determines where the report link in the email opens.
+
+**Stuck on:**
+- Choosing interview questions that get people to describe a real inference bill, explain what they have already tried, and say what evidence they would need before switching models.
+- Deployment and end-to-end email delivery still need verification on the live site.
+
+**Tomorrow:**
+- Finish the remaining customer conversations, confirm approximate monthly spend and permission to publish quotes, and record what each conversation changed in the product.
+- Test opening a public report and receiving its email in an authorised test inbox. Check that the email and social preview use the live URL.
