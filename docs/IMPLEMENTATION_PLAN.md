@@ -48,9 +48,9 @@ Inspect actual progress before starting. The dates are targets in IST, not evide
 - [x] Render current and optimised monthly bills, monthly and annual savings, per-line changes and reasons. Show up to three options with cost, quality and trade-offs. Explain fewer eligible options.
 - [x] Chart incremental savings for switching, caching, batch and routing with a text equivalent. Separate Meterline's 20% list-price assumption. Show calculation steps, evidence links and dates, uncertainties and price increases. Include a way to revise inputs.
 - [x] Test monthly technical savings at $49.99, $50, $1,000 and $1,000.01. Show report actions using independent technical savings before Meterline, with session-only interest for calls and price drops until real integrations are available.
-- [ ] Incorporate genuine interview findings. Draft CUSTOMER_CONVERSATIONS.md, GTM.md, UNIT_ECONOMICS.md and METRICS.md. Link each supported product decision to evidence and clearly label estimates.
+- [x] Incorporate all three interview notes in CUSTOMER_CONVERSATIONS.md, GTM.md, UNIT_ECONOMICS.md and METRICS.md. Link supported decisions to evidence and clearly label estimates.
 
-The business drafts use the available interview notes. The candidate still needs two more verified conversations, the first participant's spend and permission to publish quotes.
+The three conversations inform the privacy disclosure, usage-based manual entry, and evidence required before recommending a model change. Contract value, conversion rates and outreach targets remain assumptions. Confirm permission to publish the direct quotes before submission.
 
 **Exit check** — A mobile user can identify what to change, what it saves and the trade-off without entering an email. Chart values reconcile. Keyboard navigation works.
 

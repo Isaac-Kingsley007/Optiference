@@ -2,6 +2,8 @@
 
 All figures are assumptions for the fictional Meterline business. The calculator has no measured acquisition costs, conversions, or customer revenue yet. The model uses technical savings to qualify prospects. The report's simulated 20% discount applies to eligible list spend and does not establish what Meterline pays for inference.
 
+The two startup participants reported approximately ₹850 and ₹1,000 per month, while the enterprise participant reported ₹38,000–₹59,000. These self-reported figures describe the participants' usage. The sales forecast needs separate evidence of willingness to pay and how many prospects have sufficient eligible spend for the contract below. The enterprise participant's concern about edge-case regressions also makes workload validation time a cost to track in future sales calls. [Conversation 1](CUSTOMER_CONVERSATIONS.md#conversation-1) · [Conversation 2](CUSTOMER_CONVERSATIONS.md#conversation-2) · [Conversation 3](CUSTOMER_CONVERSATIONS.md#conversation-3)
+
 ## Contract and customer value
 
 Assume a customer pays Meterline $2,000 per month on an annual capacity contract. That is $24,000 in annual contract value. At a 25% gross margin after wholesale inference and delivery costs, Meterline makes $500 in monthly gross profit or $6,000 in the first year. A two-year relationship at the same volume produces $12,000 in gross profit before acquisition, support overhead and discounting. For a customer that spends $2,500 monthly on eligible list usage, the hypothetical 20% offer brings that portion to $2,000 and saves $500 monthly. Compare it against native pricing levers before presenting any incremental savings.
