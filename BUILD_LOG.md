@@ -136,3 +136,23 @@
 - Deploy to Vercel and verify the live manual and AI intake flows, public report links, social previews, and email delivery.
 - Finish the README, retrospective, and remaining submission documents. Capture screenshots and add the demo link.
 - Check the live site and repository while signed out, verify CI and mobile Lighthouse results, and submit the Google Form before the deadline.
+
+## Day 7 — 2026-12-21
+
+**Hours worked:** 4
+
+**Shipped today:**
+- Deployed Optiference to Vercel. Verified that the manual calculator works without AI intake and that a shared report opens in an incognito window.
+- Reviewed all 13 required documents and finished the README with setup instructions, three screenshots, and a short silent demo.
+- Reduced the JavaScript loaded on the homepage by loading validation, calculation, and report code only when needed. The final live mobile Lighthouse run scored 91 for Performance, 100 for Accessibility, and 100 for Best Practices.
+- Submitted the Credex Round 1 assignment.
+
+**Learned:**
+- How to use Lighthouse's blocking-time and JavaScript breakdown to identify work the browser can defer until a user needs it.
+- How to present a software project for review by linking the live app, showing the main workflow in screenshots and a demo, and documenting the decisions behind the build.
+
+**Stuck on:**
+- Early Lighthouse runs fell below the Performance target. Next.js development tools affected the local run, and browser extensions appeared in a live trace. I reran the audit against the deployed app in a clean browser profile.
+
+**Tomorrow:**
+- Keep the submission confirmation, final Lighthouse report, and demo link available for review.
