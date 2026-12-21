@@ -5,7 +5,8 @@ import { qualityLevels } from "./engine/schemas"
 import { extractGemini } from "./gemini-intake"
 import { extractionSchema, extractionToDrafts } from "./intake-schema"
 import { confirmedCost, createBudget } from "./intake-budget"
-import { draftsSchema, makeDraft, validateDraft } from "./workloads"
+import { draftsSchema, validateDraft } from "./workloads"
+import { makeDraft } from "./workload-options"
 
 const inputs = {
   provider: "anthropic", modelId: "claude-sonnet-5-5", monthlyRequests: "40000",

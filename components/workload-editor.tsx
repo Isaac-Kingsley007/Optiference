@@ -1,12 +1,15 @@
 "use client"
 
-import { useEffect, useState, type FormEvent } from "react"
-import { optimiseWorkloads } from "@/lib/engine"
-import { productionCatalogue } from "@/lib/engine/production-catalogue"
-import { providers, qualityLevels, tasks, type Workload } from "@/lib/engine/schemas"
-import { draftsSchema, makeDraft, maxLines, models, validateDraft, type Draft, type Field } from "@/lib/workloads"
+import dynamic from "next/dynamic"
+import { useEffect, useRef, useState, type FormEvent } from "react"
+import type { OptimisationReport } from "@/lib/engine/results"
+import type { Workload } from "@/lib/engine/schemas"
+import { makeDraft, maxLines, models, providers, qualityLevels, tasks, type Draft, type Field } from "@/lib/workload-options"
 import { AiIntake } from "./ai-intake"
-import { SavingsReport } from "./savings-report"
+
+const SavingsReport = dynamic(() => import("./savings-report").then(module => module.SavingsReport), {
+  loading: () => <p className="mt-5 text-muted" role="status">Loading savings report…</p>,
+})
 
 const storageKey = "optiference-draft-v1"
 const providerLabels = { openai: "OpenAI", anthropic: "Anthropic", google: "Google Gemini", mistral: "Mistral", deepseek: "DeepSeek", groq: "Groq" }
@@ -27,25 +30,37 @@ function hasEdits(draft: Draft) {
 export function WorkloadEditor() {
   const [drafts, setDrafts] = useState<Draft[]>([])
   const [errors, setErrors] = useState<Record<string, string>>({})
-  const [report, setReport] = useState<ReturnType<typeof optimiseWorkloads> | null>(null)
+  const [report, setReport] = useState<OptimisationReport | null>(null)
+  const [calculating, setCalculating] = useState(false)
+  const [calculationError, setCalculationError] = useState(false)
+  const draftRevision = useRef(0)
   const [storageError, setStorageError] = useState(false)
   const [reviewed, setReviewed] = useState(false)
   const requiresReview = drafts.some(draft => Object.keys(draft.status).length > 0)
 
   useEffect(() => {
-    let initial: Draft[] = []
-    try {
-      const restored = draftsSchema.safeParse(JSON.parse(localStorage.getItem(storageKey) ?? "null"))
-      if (restored.success) initial = restored.data
-    } catch { /* The blank form also works with storage disabled. */ }
-    const restore = setTimeout(() => setDrafts(initial.length ? initial : [makeDraft()]), 0)
-    return () => clearTimeout(restore)
+    let cancelled = false
+    const restore = setTimeout(async () => {
+      let initial: Draft[] = []
+      try {
+        const stored = localStorage.getItem(storageKey)
+        if (stored) {
+          const { draftsSchema } = await import("@/lib/workloads")
+          const restored = draftsSchema.safeParse(JSON.parse(stored))
+          if (restored.success) initial = restored.data
+        }
+      } catch { /* The blank form also works with storage disabled. */ }
+      if (!cancelled) setDrafts(initial.length ? initial : [makeDraft()])
+    }, 0)
+    return () => { cancelled = true; clearTimeout(restore) }
   }, [])
 
   function update(next: Draft[]) {
+    draftRevision.current += 1
     setDrafts(next)
     setErrors({})
     setReport(null)
+    setCalculationError(false)
     setReviewed(false)
     try { localStorage.setItem(storageKey, JSON.stringify(next)) }
     catch { setStorageError(true) }
@@ -62,18 +77,36 @@ export function WorkloadEditor() {
     update(drafts.map(line => line.lineId === draft.lineId ? { ...line, values, status } : line))
   }
 
-  function calculate(event: FormEvent<HTMLFormElement>) {
+  async function calculate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (requiresReview && !reviewed) return
-    const issues: Record<string, string> = {}
-    const workloads: Workload[] = []
-    for (const draft of drafts) {
-      const result = validateDraft(draft)
-      if (result.success) workloads.push(result.data)
-      else for (const issue of result.error.issues) issues[draft.lineId + "-" + String(issue.path[0])] = issue.message
+    if (calculating || (requiresReview && !reviewed)) return
+    setReport(null)
+    setCalculationError(false)
+
+    const revision = draftRevision.current
+    setCalculating(true)
+    try {
+      const { validateDraft } = await import("@/lib/workloads")
+      if (revision !== draftRevision.current) return
+      const issues: Record<string, string> = {}
+      const workloads: Workload[] = []
+      for (const draft of drafts) {
+        const result = validateDraft(draft)
+        if (result.success) workloads.push(result.data)
+        else for (const issue of result.error.issues) issues[draft.lineId + "-" + String(issue.path[0])] = issue.message
+      }
+      setErrors(issues)
+      if (Object.keys(issues).length) return
+      const [{ optimiseWorkloads }, { productionCatalogue }] = await Promise.all([
+        import("@/lib/engine"),
+        import("@/lib/engine/production-catalogue"),
+      ])
+      if (revision === draftRevision.current) setReport(optimiseWorkloads(workloads, productionCatalogue))
+    } catch {
+      if (revision === draftRevision.current) setCalculationError(true)
+    } finally {
+      setCalculating(false)
     }
-    setErrors(issues)
-    setReport(Object.keys(issues).length ? null : optimiseWorkloads(workloads, productionCatalogue))
   }
 
   function sample() {
@@ -85,7 +118,7 @@ export function WorkloadEditor() {
 
   return <section id="workloads" tabIndex={-1} className="rounded-2xl border border-line bg-surface p-[clamp(15px,4vw,34px)]">
     <div className="flex flex-wrap items-center gap-3 justify-between"><div><h2 className="text-3xl font-bold">Workload editor</h2><p className="text-muted">Add one line per model and task.</p></div>
-      <button className="inline-block min-h-10.5 cursor-pointer rounded-md border border-line px-4 py-2 disabled:cursor-default disabled:opacity-50" type="button" onClick={sample} disabled={drafts.length > maxLines - 2}>Try an example</button>
+      <button className="inline-block min-h-10.5 cursor-pointer rounded-md border border-line px-4 py-2 disabled:cursor-default disabled:opacity-50" type="button" onClick={sample} disabled={!drafts.length || drafts.length > maxLines - 2}>Try an example</button>
     </div>
     {storageError && <p className="text-muted" role="status">Draft storage is unavailable in this browser.</p>}
     {drafts.length > 0 && <AiIntake remaining={maxLines - drafts.filter(hasEdits).length}
@@ -124,9 +157,10 @@ export function WorkloadEditor() {
       <div className="flex flex-wrap items-center gap-3">
         <button className="inline-block min-h-10.5 cursor-pointer rounded-md border border-line px-4 py-2 disabled:cursor-default disabled:opacity-50" type="button" disabled={!drafts.length || drafts.length >= maxLines} onClick={() => update([...drafts, makeDraft()])}>Add workload</button>
         <button className="inline-block min-h-10.5 cursor-pointer rounded-md border border-line px-4 py-2 disabled:cursor-default disabled:opacity-50" type="button" disabled={!drafts.length} onClick={() => update([makeDraft()])}>Reset draft</button>
-        <button className="inline-block min-h-10.5 cursor-pointer rounded-md border border-line px-4 py-2 disabled:cursor-default disabled:opacity-50 bg-accent font-bold text-canvas" disabled={!drafts.length || (requiresReview && !reviewed)}>Calculate costs</button>
+        <button className="inline-block min-h-10.5 cursor-pointer rounded-md border border-line px-4 py-2 disabled:cursor-default disabled:opacity-50 bg-accent font-bold text-canvas" disabled={!drafts.length || calculating || (requiresReview && !reviewed)}>{calculating ? "Calculating…" : "Calculate costs"}</button>
       </div>
       {Object.keys(errors).length > 0 && <p className="text-red-300" role="alert">Review the highlighted fields before calculating.</p>}
+      {calculationError && <p className="text-red-300" role="alert">The calculator could not load. Try again or reload the page to restore your draft.</p>}
     </form>
     {report && <SavingsReport report={report} />}
   </section>

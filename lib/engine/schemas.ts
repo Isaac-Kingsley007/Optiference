@@ -1,11 +1,8 @@
 import { z } from "zod"
 import { DecimalValue } from "./money"
+import { providers, qualityLevels, tasks } from "../workload-options"
 
-export const providers = ["openai", "anthropic", "google", "mistral", "deepseek", "groq"] as const
-export const tasks = [
-  "chat", "classificationExtraction", "summarisation", "codeGeneration", "ragQA", "agenticMultiStep",
-] as const
-export const qualityLevels = ["must stay frontier", "good enough is fine", "cheapest that works"] as const
+export { providers, qualityLevels, tasks } from "../workload-options"
 export const minimumTier = {
   "must stay frontier": 3,
   "good enough is fine": 2,

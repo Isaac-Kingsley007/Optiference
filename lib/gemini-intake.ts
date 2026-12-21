@@ -1,7 +1,6 @@
 import { z } from "zod"
 import { extractionSchema, maxExtractedLines } from "./intake-schema"
-import { fields, models } from "./workloads"
-import { providers, qualityLevels, tasks } from "./engine/schemas"
+import { fields, models, providers, qualityLevels, tasks } from "./workload-options"
 
 export const modelId = "gemini-3.1-flash-lite"
 export const outputLimit = 4096

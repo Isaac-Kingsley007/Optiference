@@ -1,6 +1,6 @@
 import { z } from "zod"
 import { workloadSchema } from "./engine/schemas"
-import { fields, makeDraft, models, numericFields, type Draft, type Field } from "./workloads"
+import { fields, makeDraft, models, numericFields, type Draft, type Field } from "./workload-options"
 
 export const maxExtractedLines = 4
 const evidence = z.discriminatedUnion("source", [

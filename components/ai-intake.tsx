@@ -1,8 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { extractionToDrafts } from "@/lib/intake-schema"
-import type { Draft } from "@/lib/workloads"
+import type { Draft } from "@/lib/workload-options"
 
 export function AiIntake({ onAppend, remaining }: { onAppend: (drafts: Draft[]) => void; remaining: number }) {
   const [description, setDescription] = useState("")
@@ -23,6 +22,7 @@ export function AiIntake({ onAppend, remaining }: { onAppend: (drafts: Draft[]) 
           ? body.error : "AI intake is unavailable. Continue with the manual form.")
         return
       }
+      const { extractionToDrafts } = await import("@/lib/intake-schema")
       setExtracted(extractionToDrafts(body))
       setMessage("Workloads extracted. Add them to review and edit their fields.")
     } catch {
