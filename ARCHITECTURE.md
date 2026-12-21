@@ -37,9 +37,27 @@ See the [cost engine specification](docs/COST_ENGINE.md), [pricing sources](PRIC
 
 ## App integration
 
+~~~mermaid
+flowchart LR
+    Description[Plain-English description] --> Intake[Next.js intake endpoint]
+    Intake --> Guard[Neon IP counter and daily reservation]
+    Guard --> Gemini[Gemini structured extraction]
+    Gemini --> Validation[Validate output and label missing fields]
+    Manual[Manual workload entry] --> Review[Editable workloads and user confirmation]
+    Validation --> Review
+    Intake -->|Unavailable or limited| Manual
+    Review --> Engine[Deterministic cost engine]
+    Engine --> Result[Browser savings report]
+    Result -->|Explicit sharing consent| Save[Server validates and recalculates]
+    Save --> Snapshot[(Neon public snapshot)]
+    Snapshot --> Public[Anonymous report and social preview]
+    Result -->|Optional delivery or interest| Contact[(Private lead and consent tables)]
+    Contact -->|Report delivery only| Resend[Resend transactional email]
+~~~
+
 ### Workload entry and AI intake
 
-The browser persists editable workload fields in localStorage. Both manual and extracted values pass through the same workload validation and deterministic engine. The server-only Gemini route streams at most 12,000 request bytes and extracts up to four lines from 2,500 characters. It requests structured JSON, checks the response against Zod and returns neutral errors. The Gemini request uses an eight-second timeout, one candidate, no retries, no tools and a 4,096 visible-output limit.
+The browser persists editable workload fields in localStorage. Both manual and extracted values pass through the same workload validation and deterministic engine. The server-only Gemini route streams at most 12,000 request bytes and extracts up to four lines from 2,500 characters. It requests structured JSON, checks the response against Zod and returns neutral errors. The Gemini request uses an eight-second timeout, one candidate, no retries, no tools and a 4,096 visible-output limit. Next.js hosts the browser view, API routes and Open Graph image route in one TypeScript application. Neon gives serverless instances a shared transactional store, and Resend provides transactional email with an idempotency key.
 
 Neon shares the per-IP limit of four attempts per five-minute window and the daily budget between instances. On Vercel the endpoint uses the platform-provided client IP header and stores a keyed hash. Local development shares one IP bucket. The atomic reservation uses a conditional Postgres upsert and inserts its reservation ID in the same statement. It reserves $2.20 per call against $5 per UTC day, using the full published input and output limits, a full context worth of reasoning, and headroom. Confirmed metadata reconciles at $0.25 input and $1.50 output per million tokens, including thinking. Uncertain charges keep the reservation. At the end of the UTC day the endpoint blocks new reservations for 30 seconds to allow in-flight calls to finish before reset.
 

@@ -8,6 +8,8 @@
 - Role: Forward Deployed Engineer Intern at Buki
 - Company stage: Startup
 - Approximate monthly LLM spend: ₹1,000
+- Interview time: 10-12mins
+- Permission to release quotes: Given
 
 ### Three direct quotes
 
@@ -34,6 +36,9 @@ I was surprised that he used LLMs to translate user questions into database quer
 - Role: Software Development Engineer Intern
 - Company stage: Startup
 - Approximate monthly LLM spend: ₹850
+- Interview time: 10- 11mins
+- Permission to release quotes: Given
+
 
 ### Three direct quotes
 
@@ -61,6 +66,8 @@ I was surprised that free access alone would not convince him to try the tool. H
 - Role: Product Manager at Infosys
 - Company stage: Enterprise services company
 - Approximate monthly LLM spend: ₹38,000–₹59,000
+- Interview time: 11 - 13 mins
+- Permission to release quotes: Approximate Info Can be released
 
 ### Three direct quotes
 

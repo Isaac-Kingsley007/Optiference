@@ -10,7 +10,7 @@ Compare models and pricing options against your real workloads, then see how muc
 Estimate my costs
 
 **Social proof**
-No public testimonial is displayed. A mocked testimonial is unnecessary for this milestone.
+In customer research, a startup engineer said he would use a tool like Optiference and would decide what to share based on how the tool stores and exposes the data. [Interview feedback](CUSTOMER_CONVERSATIONS.md#conversation-1)
 
 ## FAQ
 
