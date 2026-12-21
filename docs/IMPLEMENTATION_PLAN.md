@@ -10,17 +10,18 @@ Inspect actual progress before starting. The dates are targets in IST, not evide
 
 ## Parallel work from the first session
 
-- [ ] Candidate schedules three 10–15 minute conversations with people who pay for LLM APIs. Aim to complete them before dashboard decisions are final. Ask about the last unexpected bill, the hardest usage number to obtain, evidence needed to switch and an unacceptable quality trade-off. Ask permission to publish anonymised quotes.
-- [ ] Candidate supplies real hours, interview notes, surprises, actual product changes and examples of AI mistakes. Codex may organise verified notes. Leave missing facts flagged. Keep private notes outside public Git.
-- [ ] After every session update BUILD_LOG.md in the exact AGENTS.md format. Include decisions, blockers and evidence. Track six dated entries, including zero hours and a reason for a real day off. Keep meaningful commits on at least five calendar days. Maintain TESTS.md and other documentation alongside code.
-- [ ] Identify database, email sender, deployment and LLM configuration early. Use .env.example with names only. Keep credentials local or in deployment secrets. Use test doubles while credentials are unavailable. Flag untested live integrations.
+- [x] Complete three customer conversations. Record each participant's approximate spend, direct quotes, biggest surprise and resulting product decisions.
+- [ ] Confirm that all three conversations lasted 10–15 minutes and that permission to publish their direct quotes was obtained.
+- [x] Supply actual build hours, interview notes, product changes and examples of AI use. Maintain BUILD_LOG.md, RETRO.md and TESTS.md.
+- [x] Record six dated build-log entries. Git shows commits on five calendar dates from 15–20 December, including build-log work on 20 December.
+- [x] Identify Neon, Resend, Vercel and Gemini configuration. Keep only placeholders in .env.example and flag integrations that still need production verification.
 
 ## Milestone 0 · Verify setup · 15–16 December
 
-- [ ] Inspect git status, package.json, framework guidance, pnpm lockfile and existing routes. Run the existing app. Do not recreate it.
+- [x] Inspect git status, package.json, framework guidance, pnpm lockfile and existing routes. Run the existing app.
 - [x] Configure strict TypeScript, ESLint, Vitest and a production build. Provide pnpm lint, pnpm typecheck, pnpm test and pnpm build. Add a real first test such as rejecting out-of-range percentages.
 - [x] Add .github/workflows/ci.yml on pushes to main. Use compatible Node and pnpm versions, frozen lockfile, lint, type-check and non-watch tests. Keep secrets unnecessary in CI.
-- [ ] Start README.md, ARCHITECTURE.md and BUILD_LOG.md with verified information. Describe the anonymous flow and storage boundary. Check that .env.local is ignored.
+- [x] Document setup, anonymous flow and the storage boundary in README.md, ARCHITECTURE.md and BUILD_LOG.md. Verify that Git ignores .env.local.
 
 **Exit check** — A fresh install runs locally, scripts pass and CI configuration is present. Confirm remote checks separately after a push.
 
@@ -28,7 +29,7 @@ Inspect actual progress before starting. The dates are targets in IST, not evide
 
 - [x] Define shared workload, catalogue and result types. Validate data at ingestion. Establish stable IDs, versioned prices, task evidence, unknown-value handling and consistent USD units.
 - [x] Implement the worked synthetic fixture from COST_ENGINE.md. Keep it in test data. Implement baseline, quality filters, single-model comparison, routing, caching, batch interaction, committed capacity and reconciliation.
-- [ ] Research current flagship, mid-tier and smallest offerings for OpenAI, Anthropic, Gemini, Mistral, DeepSeek and one hosted open-weight provider. Record official rates and dates in PRICING_SOURCES.md. Cover all six tasks in MODEL_TIERS.md with evidence per placement. Continue verification in parallel if needed. Flag gaps and never silently fill them.
+- [x] Build the six-provider catalogue and document price sources, checked dates and task-specific quality evidence. Record genuine gaps, including DeepSeek's missing distinct mid-tier endpoint.
 - [x] Compare three qualifying alternatives per line when available. Provide plain reasons, exclusions, assumptions and an unchanged option. Write at least five engine tests including the overlapping-discount case.
 
 **Exit check** — Running tests without API keys reproduces $1,600 current, $345 proposed and $15,060 annual savings. A failed quality requirement excludes the cheaper option. Production catalogue gaps remain visible until resolved.
@@ -59,18 +60,25 @@ The three conversations inform the privacy disclosure, usage-based manual entry,
 - [x] Store versioned snapshots in Neon under random public IDs. Validate on the server, allowlist public fields and keep contacts and consent in separate tables.
 - [x] Offer optional Resend delivery after results with company, role and spend band. Bound and throttle submissions, deduplicate delivery requests and keep price-alert consent separate.
 - [x] Build anonymous report URLs, dynamic savings Open Graph images and X card tags. Disclose public model, volume and savings data before sharing.
-- [ ] Deploy early enough to test a direct visit in a fresh browser. Verify links use the deployed origin. Handle missing IDs and inaccessible storage gracefully. Test real delivery to an authorised test inbox.
+- [x] Deploy Optiference to Vercel. The live homepage returns HTTP 200 without authentication.
+- [x] Verify anonymous report access in a fresh browser, missing IDs, public-field privacy and PNG previews against Neon in a local production build.
+- [ ] Verify the production share link and preview use the live origin. Verify transactional delivery in an authorised inbox and confirm delivery works for visitors outside the sender account.
 
-Local verification used the configured Neon database and a fresh Chrome profile. It covered anonymous report access, missing IDs, lead deduplication, separate consent, public-field privacy, X metadata and PNG previews. Deployed-origin verification and actual inbox delivery still require a configured site and Resend sender.
+Local verification also covered lead deduplication, separate consent and X metadata. The Vercel deployment is [optiference.vercel.app](https://optiference.vercel.app/). The Resend test sender is limited to the account inbox. Delivery to visitors needs a verified sending domain or equivalent provider setup.
 
 **Exit check** — A recipient can open the original snapshot after prices change. Public responses contain no private data. Confirm lead persistence, email receipt and preview independently.
 
 ## Milestone 5 · Release audit · 20 December
 
-- [ ] Run a clean frozen install, lint, type-check, tests and production build. Require at least eight automated tests including five engine and two output validation tests. Verify the latest main commit has green GitHub Actions checks.
-- [ ] Check all six features against the PDF. Test multiple workloads, AI failure, privacy, exhausted budget, email and sharing on the live site. Run mobile Lighthouse on the deployment. Minimums are Performance 85, Accessibility 90 and Best Practices 90. Record actual scores.
-- [ ] Recheck pricing and tier sources. Confirm public repository and deployment open while signed out. Remove secrets, stale examples and placeholders. Record the demo and capture at least three screenshots.
-- [ ] Complete the following root Markdown audit. Cross-check exact formats and all prompts in AGENTS.md and the PDF. Count words per required section.
+- [x] Verify green GitHub Actions on pushed main at `a01d77a` (frozen install, lint, type-check and tests). Recheck CI after any further push.
+- [x] Run local lint, type-checking, tests and production build. The release check passed with 44 tests, one optional Neon test skipped and four existing lint warnings in a local automation hook.
+- [x] Verify the two-workload manual calculation on the live site. Capture three screenshots and record a silent demo, linked from README.md.
+- [ ] Verify the live production AI failure and exhausted-budget paths, email delivery and shared-report privacy. Confirm the public report and preview open while signed out.
+- [x] Run mobile Lighthouse on the deployed homepage. On 21 December the scores were Performance 70, Accessibility 100 and Best Practices 100. Total Blocking Time was 2,400 ms.
+- [ ] Raise mobile Performance to at least 85 and rerun Lighthouse. Accessibility and Best Practices already met their thresholds of 90 on the audited build.
+- [ ] Spot-check official pricing and quality evidence before submission. The existing catalogue records its verification dates and known gaps.
+- [x] Verify public GitHub repository visibility and confirm the README, three screenshots and demo video respond to unauthenticated requests.
+- [x] Audit all 13 required root Markdown files against the required sections and word counts. The separate interview-permission and public-access checks remain open above.
 
 | Root file | Release evidence |
 |---|---|
