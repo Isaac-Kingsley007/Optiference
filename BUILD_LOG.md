@@ -115,3 +115,24 @@
 - Turn the interview notes into three entries in `CUSTOMER_CONVERSATIONS.md`, including each participant's approximate spend, direct quotes, biggest surprise, and the product decision it informed.
 - Run lint, type checking, tests, and the production build. Review the required submission documents and identify any missing evidence.
 - Deploy the app and verify the live workload flow, public report links and previews, email delivery, and mobile Lighthouse scores.
+
+## Day 6 — 2026-12-20
+
+**Hours worked:** 3
+
+**Shipped today:**
+- Wrote up all three customer conversations in `CUSTOMER_CONVERSATIONS.md`, including reported LLM spend, direct quotes, and the product decisions each conversation informed. Used those findings to update the go-to-market, unit economics, and metrics documents.
+- Fixed an intake failure exposed by a three-workload test. Gemini returned a quality value the app rejected and a model ID for a workload that named only a model family. I clarified the required JSON structure and when to leave a field blank, restricted the quality choices in Gemini's response schema, and added a regression test.
+- Prepared the app for Vercel deployment. The interview and Gemini changes were committed after midnight IST on 21 December.
+
+**Learned:**
+- How to use a Zod error path to identify the exact workload and field that failed validation.
+- How an explicit prompt example and a stricter response schema help Gemini return data the editor can accept. The server validator still checks rules such as whether a model belongs to the selected provider.
+
+**Stuck on:**
+- The Gemini response validation failure delayed deployment while I fixed and retested intake. A required security verification step also moved deployment to the next day.
+
+**Tomorrow:**
+- Deploy to Vercel and verify the live manual and AI intake flows, public report links, social previews, and email delivery.
+- Finish the README, retrospective, and remaining submission documents. Capture screenshots and add the demo link.
+- Check the live site and repository while signed out, verify CI and mobile Lighthouse results, and submit the Google Form before the deadline.
